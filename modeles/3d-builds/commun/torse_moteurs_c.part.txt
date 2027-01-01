@@ -1,0 +1,8 @@
+partdown 3
+part "Moteur central, torse" {
+  material "6061 aluminum"
+  color "#1b1d22"
+  corps = import("torse_moteurs_c.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

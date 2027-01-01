@@ -1,0 +1,9 @@
+partdown 3
+part "Avant du bassin, bassin" {
+  material "PETG"
+  color "#8f939b"
+  made by print(walls: 3, infill: 15)
+  corps = import("bassin_boucle.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

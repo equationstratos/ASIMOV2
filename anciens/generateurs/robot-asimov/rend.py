@@ -1,0 +1,265 @@
+import sys,time,pickle,os,importlib
+import lib; from lib import *
+def resout(P):
+    pr={'G':0,'V':1,'M':2,'S':3,'N':4,'D':4,'X':4.5,'B':4.6,'A':4.7,'K':5}; segs={}
+    for p in P: segs.setdefault(p['seg'],[]).append(p)
+    bb=lambda m:m.bounding_box(); hit=lambda a,b:all(a[i]<b[i+3] and b[i]<a[i+3] for i in range(3))
+    for l in segs.values():
+        l.sort(key=lambda p:pr[p['cls']]); done=[]
+        for p in l:
+            m=p['m']
+            for q in done:
+                if m.num_tri() and hit(bb(m),bb(q)):
+                    m=m-q; m.num_tri()
+                    if p['nom'] in('arete','pont_ar','facade','dos_main','coude_bloc','chape_t') or (p['seg'],p['nom']) in(('bassin','coeur'),('tibia','coeur')):
+                        for d in ((.4,0,0),(-.4,0,0),(0,.4,0),(0,-.4,0),(0,0,.4),(0,0,-.4)): m=m-q.translate(d); m.num_tri()
+            p['m']=m
+            if m.num_tri(): done.append(m)
+            if m.num_tri() and p['mir']: x=MX(m); x.num_tri(); done.append(x)
+    for p in P:
+        # éclats
+        c=[x for x in p['m'].decompose() if x.volume()>60]; p['m']=Manifold.compose(c) if c else None
+import trimesh,json
+w=lambda q:np.array([q[0],q[1],q[2]])   # repère auteur (y avant)
+from interne import AX,internes
+JT={'taille':('bassin','torse',(-25,25)),'cou':('torse','cou,tete',(-45,45)),'tang_c':('cou,torse','tete',(-15,15)),
+'epaule':('torse','epaule,delto,bras',(-120,40)),'roulis_e':('epaule,torse','delto,bras',(-4,16)),'rot_b':('delto,epaule,torse','bras',(-60,60)),'coude':('bras,delto','avbras',(-45,15)),'poignet':('avbras','main',(-75,75)),
+'hanche':('bassin','hanche,pivot,cuisse',(-45,15)),'roulis_h':('hanche,bassin','pivot,cuisse',(-12,12)),'rot_h':('pivot,hanche,bassin','cuisse',(-15,15)),'genou':('cuisse','tibia',(0,70)),'cheville':('tibia','croix,pied',(-15,15)),'roulis_c':('croix,tibia','pied',(-10,10))}
+CENTRE=('taille','cou','tang_c')
+JT={k:(a.split(','),b.split(','),AX[k][0],AX[k][1],l) for k,(a,b,l) in JT.items()}
+REL={'bras':{**{n:'epaule' for n in('ep_av','ep_avm','ep_avg','ep_ar','ep_arm','ep_arg','ep_axe','moyeu')},**{n:'delto' for n in('pad_av','pad_ar','pad_bande','pad_petale','fil_pad'  ,'tete_ep')}},
+'avbras':{},'tete':{n:'cou' for n in('cou','verin0','verin1','tige0','tige1','gorge','cou_plaque','cou_plaque_ar','cable_cou','cable_cou2')}}
+def relabel(P):
+    for p in P:
+        s,n=p['seg'],p['nom']; p['o']=s
+        if n in REL.get(s,{}): p['seg']=REL[s][n]
+        if s=='avbras' and (n in('poignet','poignet_m','paume','dos_main','dos_main_s') or n[0]=='d' and n[1:2].isdigit() or n.startswith('pouce')): p['seg']='main'
+        if s=='bras' and n in('coude_e','coude_i','coude_me','coude_mi','coude_ge','coude_gi'): p['seg']='avbras'
+        if s=='cuisse' and n in('genou_e','genou_i','genou_me','genou_mi','genou_ge','genou_gi'): p['seg']='tibia'
+HOL={'genou_ar','coude_bloc','chape','dos_tibia','mollet_ar','arc','sacrum','pont_ar','crane_bas','machoire','talon','carter_bas','facade','moyeu_m','moyeu','cote','genou_arm','coque1','arete'}
+def loge(P,ext):
+    """internes : rognés par les coques (perte signalée), puis logés dans le noir"""
+    G=[{'bassin'},{'hanche','pivot','cuisse'},{'tibia'},{'croix','pied'},{'torse'},{'epaule','delto','bras'},{'avbras','main'},{'cou','tete'},{'cuisse','tibia'},{'bras','avbras'},{'torse','cou'}]
+    N=ext
+    for g in G:
+        for p in N:
+            if p['seg'] not in g: continue
+            v0=p['m'].volume(); qui=[]
+            for q in P:
+                if q['seg'] in g and q['cls']!='K' and q['nom'] not in HOL and q['m'] is not None:
+                    for mq in (q['m'],MX(q['m'])) if q['mir'] and not p['mir'] else (q['m'],):
+                        if hit(bb(p['m']),bb(mq)):
+                            x=(p['m']^mq).volume()
+                            if x>5: qui.append((round(x/1000,1),q['nom'],[round(e) for e in (p['m']^mq).bounding_box()])); p['m']=p['m']-mq; p['m'].num_tri()
+            v1=p['m'].volume()
+            if v1<v0*.995: print('ROGNE %s/%s %.1f%%'%(p['seg'],p['nom'],100*(1-v1/v0)),sorted(qui,reverse=True)[:5])
+        for q in P:
+            if (q['cls']!='K' and q['nom'] not in HOL) or q['m'] is None or q['seg'] not in g: continue
+            m=q['m']
+            for p in N:
+                if p['seg'] not in g: continue
+                for mp in (p['m'],MX(p['m'])) if p['mir'] and not q['mir'] else (p['m'],):
+                    if hit(bb(m),bb(mp)):
+                        for d in ((0,0,0),(.8,0,0),(-.8,0,0),(0,.8,0),(0,-.8,0),(0,0,.8),(0,0,-.8)): m=m-mp.translate(d); m.num_tri()
+            q['m']=m if m.num_tri() else None
+            if q['m'] is None: print('noir disparu',q['seg'],q['nom'])
+    for i,p in enumerate(N):
+        for q in N[:i]:
+            if hit(bb(p['m']),bb(q['m'])):
+                x=(p['m']^q['m']).volume()
+                if x>20: print('INTERNE',p['seg'],p['nom'],q['seg'],q['nom'],round(x)); 
+                for d in ([(0,0,0)] if p['seg']==q['seg'] else [(0,0,0),(.4,0,0),(-.4,0,0),(0,.4,0),(0,-.4,0),(0,0,.4),(0,0,-.4)]): p['m']=p['m']-q['m'].translate(d); p['m'].num_tri()
+def tourne(m,o,ax,a):
+    # +a dans le repère monde (y arrière) = -a dans le repère auteur
+    a=-math.radians(a); k=A(ax); K=np.array([[0,-k[2],k[1]],[k[2],0,-k[0]],[-k[1],k[0],0]]); R=np.eye(3)+math.sin(a)*K+(1-math.cos(a))*K@K; o=A(o)
+    return m.transform(np.column_stack([R,o-R@o]))
+bb=lambda m:m.bounding_box(); hit=lambda a,b:all(a[i]<b[i+3] and b[i]<a[i+3] for i in range(3))
+def pieces(P,s,tout=True):
+    l=[]
+    for p in P:
+        if p['seg'] in s and p['m'] is not None and p['m'].num_tri():
+            l.append((p,p['m']))
+            if p['mir'] and tout: l.append((p,MX(p['m'])))
+    return l
+def degage(P):
+    c=lambda a,b,r:cyl(a,b,r,ch=.01,n=64)
+    ep=H(0,1165,470); co=H(0,1136,752); ge=B(0,1135,554); X=lambda o,x0,x1,r:c((x0,o[1],o[2]),(x1,o[1],o[2]),r)
+    N=H(0,1208,0); col=c((0,N[1],H(0,0,440)[2]),(0,N[1],H(0,0,322)[2]),64); anneau=c((0,N[1],H(0,0,460)[2]),(0,N[1],H(0,0,344)[2]),140)-c((0,N[1],H(0,0,470)[2]),(0,N[1],H(0,0,330)[2]),62.5)
+    Zb=[X(ep,140,187.5,68.5)]; Z={'bras':Zb,'delto':Zb,'epaule':Zb,'avbras':[X(co,236,302,33.5),X(co,248,291,42)],'tibia':[X(ge,86,125,53.5),X(ge,120,206,50),X(ge,202,232,53.5)],'tete':[anneau]}
+    for p in P:
+        if p['m'] is None: continue
+        L=Z.get(p['seg'],[]) if p['cls'] not in 'XAB' else []
+        if p['seg']=='torse' and p['nom'] in('col','epaulette','plastron','dos','trapeze','coeur'): L=[col]
+        for z in L: p['m']=p['m']-z; p['m'].num_tri()
+        if not p['m'].num_tri(): p['m']=None; print('dégagé en entier',p['seg'],p['nom'])
+def gros(m,g=.9):
+    m=m.hull(); return Manifold.batch_boolean([m.translate(d) for d in((g,0,0),(-g,0,0),(0,g,0),(0,-g,0),(0,0,g),(0,0,-g))],m3.OpType.Add).hull()
+def neuf(m):
+    x=m.to_mesh64(); r=Manifold(m3.Mesh64(np.array(x.vert_properties)[:,:3],np.array(x.tri_verts).astype(np.uint64))); return r if r.num_tri() and r.status()==m3.Error.NoError else m
+def sauve(P,f):
+    S_=[]
+    for p in P:
+        if p['m'] is None: continue
+        me=p['m'].to_mesh64(); S_.append({**{k:p[k] for k in p if k!='m'},'mv':np.array(me.vert_properties)[:,:3],'mt':np.array(me.tri_verts)})
+    pickle.dump(S_,open(f,'wb'))
+def lit(f): return [{**{k:p[k] for k in p if k not in('mv','mt')},'m':Manifold(m3.Mesh64(p['mv'],p['mt'].astype(np.uint64)))} for p in pickle.load(open(f,'rb'))]
+def jeux(P,pas=9):
+    """creuse la mécanique noire là où passent les coques voisines, sur toute la course"""
+    for j,(a,b,o,ax,(lo_,hi)) in JT.items():
+        if j in('cou',): continue
+        t1=time.time(); lat=j not in CENTRE; ps_=2 if j in('rot_h','roulis_e') else 4 if j in('tang_c','rot_h','roulis_h','roulis_e') else 5 if j=='rot_b' else 5 if j in('poignet','coude','genou','cheville','roulis_c') else 6 if j=='epaule' else pas; ang=sorted(set(np.linspace(lo_,hi,int((hi-lo_)/ps_)+2).round(2).tolist()+[0]))
+        def creuse(cibles,outils,sg,g):
+            def pr_(q,mq):
+                if q and q['cls'] in 'XA':
+                    h_=mq.hull()
+                    if mq.volume()>.93*h_.volume() or q['nom'] in('plaque','biellette_r'): return gros(mq,.7)
+                return mq.simplify(.05) if mq.num_tri()>1500 else mq
+            outils=[(q,pr_(q,mq)) for q,mq in outils]
+            for p in cibles:
+                m=p['m']
+                if m is None: continue
+                for x in ang:
+                    for q,mq in outils:
+                        t=tourne(mq,o,ax,sg*x)
+                        if not hit(bb(m),bb(t)): continue
+                        for d in (g if x==0 or j in('roulis_c','cheville','rot_b','coude','genou','poignet','tang_c','epaule') else g[:1]): 
+                            m=m-t.translate(d); m.num_tri()
+                            if not m.num_tri(): break
+                        if m.num_tri()>2500: m=m.simplify(.08); m.num_tri()
+                        if not m.num_tri(): break
+                    if not m.num_tri(): break
+                if os.environ.get('T'): print('    ',p['seg'],p['nom'],m.num_tri(),round(time.time()-t1,1),flush=True)
+                if m.num_tri(): p['m']=neuf(m.simplify(.02))
+                else: p['m']=None; print('disparu',p['seg'],p['nom'])
+        G6=[(0,0,0),(0,.8,0),(0,-.8,0),(0,0,.8),(0,0,-.8),(.8,0,0),(-.8,0,0)]
+        A_=pieces(P,a); B_=pieces(P,b,not lat); fx=lambda p:p['cls']!='K' or p['nom'][:3] in('dh_','ep_') and p['nom']!='ep_axe'; dur=lambda l:[x for x in l if fx(x[0])]; mou=lambda l:list({id(x[0]):x[0] for x in l if not fx(x[0])}.values())
+        if lat: A_=[(p,m) for p,m in A_ if bb(m)[3]>0]
+        creuse(mou(B_),dur(A_),-1,G6[:3]+G6[5:]); creuse(mou(A_),dur(B_),1,G6[:3]+G6[5:])
+        if j=='tang_c': creuse([p for p in P if p['seg']=='cou' and p['cls'] in 'DMK'],[x for x in pieces(P,['tete']) if x[0]['cls']!='K'],1,G6)
+        if j=='rot_b': creuse([p for p in P if p['nom'][:4]=='pad_'],[x for x in B_ if x[0]['nom'][:4]=='cale'],1,G6[:1])
+        if j=='poignet': creuse([p for p in P if p['seg']=='avbras' and p['cls']=='K'],[(p,m.hull()) for p,m in B_ if p['nom'] in('poignet','poignet_m')],1,G6)
+        if j=='roulis_e':
+            r=AX['roulis_e'][0]; y=lambda a,b,R:cyl((r[0],a,r[2]),(r[0],b,r[2]),R,ch=.01,n=64); Z=y(-130,-55,19.7)+y(20.9,110,19.7)+y(-55.2,21,28.7)
+            for p in P:
+                if p['seg']=='delto' and p['cls'] in 'SDG': p['m']=neuf(p['m']-Z)
+            creuse([p for p in P if p['nom']=='tete_ep'],[(p,gros(m)) for p,m in A_ if p['nom'] in('moyeu','liaison','tambour_ep')]+[(None,Z)],-1,G6)
+        if j=='roulis_e':
+            v0={id(p):p['m'].volume() for p in P if p['seg']=='delto'}
+            creuse([p for p in P if p['nom'] in('pad_av','pad_ar','pad_bande')],[(x[0],gros(x[1],.5)) for x in pieces(P,['epaule','torse']) if x[0]['nom'] in('moyeu','liaison','tambour_ep','tambour_ep_m')],-1,G6[:1])
+            print('perte',[(p['nom'],round(100*(1-p['m'].volume()/v0[id(p)]),1)) for p in P if id(p) in v0 and p['m']])
+        if j in('rot_h','roulis_h'):
+            v0={id(p):p['m'].volume() for p in P if p['seg']=='cuisse' and p['m']}
+            creuse([p for p in P if p['seg']=='cuisse' and p['nom'] in('coque0','coque1','facade','arc','moyeu_m','pont_ar')],[x for x in A_ if x[0]['cls'] in 'XA' and x[0]['seg'] in('hanche','pivot') or x[0]['nom'][:9]=='tambour_h'],-1,G6[:1])
+            print('perte',[(p['nom'],round(100*(1-p['m'].volume()/v0[id(p)]),1)) for p in P if id(p) in v0 and p['m']])
+        if j=='poignet': creuse([p for p in P if p['seg']=='avbras' and p['nom'][:5]=='coque'],[x for x in B_ if x[0]['nom'] in('poignet','poignet_m')],1,G6)
+        T=[] if j in('roulis_e','rot_b') else [(p,p['m']) for p in mou(A_) if p['m'] is not None]+([(p,MX(p['m'])) for p in mou(A_) if p['m'] is not None and p['mir']] if not lat else [])
+        if j in('tang_c','poignet','roulis_c'): T=[(p,m.hull()) for p,m in T if p['seg'] in('cou','avbras','croix') and p['nom']!='coeur' or p['nom'][:5]=='chev_']
+        creuse(mou(B_),T,-1,G6[:1] if j in('roulis_h','rot_h','tang_c','poignet','roulis_c') else G6); print('  jeu',j,round(time.time()-t1,1),flush=True)
+def finitions(P):
+    g=lambda s,n:[p for p in P if p['seg']==s and p['nom']==n and p['m'] is not None]
+    def moins(cib,outils,j=None,ang=(0,),sg=1):
+        for p in cib:
+            m=p['m']
+            for t in outils:
+                for x in ang:
+                    u=tourne(t,AX[j][0],AX[j][1],sg*x) if j else t
+                    if hit(bb(m),bb(u)): m=m-u; m.num_tri()
+            p['m']=neuf(m.simplify(.02))
+    r=AX['roulis_e'][0]; y=lambda a,b,R:cyl((r[0],a,r[2]),(r[0],b,r[2]),R,ch=.01,n=64)
+    moins(g('delto','pad_ar')+g('delto','pad_av')+g('delto','pad_bande'),[y(-130,-55,20.7),y(20.9,110,20.7)])
+    ks=[p for p in P if p['seg']=='epaule' and p['cls']=='K' and p['m'] is not None]
+    moins(ks,[gros(x,1) for q in g('delto','etrier_d') for x in q['m'].split_by_plane((0,1,0),20.)],'roulis_e',range(-4,18,2),1)
+    moins([p for p in P if p['seg']=='cuisse' and p['cls']=='K' and p['m'] is not None],[gros(q['m'],1.6) for q in g('hanche','m_roulis_a')],'rot_h',np.arange(-15,15.1,1.5),-1)
+    o,a=AX['roulis_c']; kp=[p for p in P if p['seg']=='pied' and p['cls'] in 'KD' and p['m'] is not None]
+    moins(kp,[cyl(o-a*28,o+a*28,8.2,ch=.01)]+[gros(q['m'],1) for q in g('croix','noyau')],'roulis_c',range(-10,11,2),-1)
+def course(P):
+    """première rencontre de part et d'autre du repos, pièces visibles comprises"""
+    R={}
+    for j,(a,b,o,ax,(lo_,hi)) in JT.items():
+        A_=pieces(P,a+(['bassin','hanche','cuisse'] if j in('epaule','roulis_e','rot_b') else [])); av={'epaule':['avbras','main'],'roulis_e':['avbras','main'],'rot_b':['avbras','main'],'coude':['main']}.get(j,[]); B_=pieces(P,b+av,j in CENTRE); R[j]=[lo_,hi]
+        def choc(x):
+            n=[]
+            for q,mq in B_:
+                t=tourne(mq,o,ax,x)
+                for p,mp in A_:
+                    if hit(bb(mp),bb(t)):
+                        v=(mp^t).volume()
+                        if v>10: n.append((round(v),p['nom'],q['nom']))
+            return sorted(n,reverse=True)
+        z=choc(0); 
+        if z: print('REPOS',j,z[:5])
+        for k,end in ((0,lo_),(1,hi)):
+            x=0; st=3 if end>0 else -3
+            while abs(x+st)<=abs(end):
+                c=choc(x+st)
+                if c and not z: print(j,x+st,c[:4]); break
+                x+=st
+            R[j][k]=x
+    json.dump(R,open('/tmp/t/lim.json','w')); print(R)
+def propre(p):
+    ms=p['m'].simplify(.02)
+    if not ms.num_tri(): ms=p['m']
+    pire=None
+    for k in (1,.7,.45,.25,0):
+        for q in (ms,p['m'],p['m'].simplify(.05),p['m'].simplify(.12)):
+            try: v,t=bvl(q,p['bev']*k)
+            except Exception: continue
+            m=trimesh.Trimesh(v,t,process=False); m.merge_vertices(digits_vertex=4); m.update_faces(m.nondegenerate_faces(height=1e-6)); m.update_faces(m.unique_faces())
+            nb=(np.unique(m.edges_sorted,axis=0,return_counts=True)[1]!=2).sum()
+            if k and nb<=35 and .8<abs(m.volume)/ms.volume()<1.1 and (pire is None or nb<pire[0]): pire=(nb,k,np.array(m.vertices),np.array(m.faces))
+            if m.is_watertight and m.is_winding_consistent and .8<m.volume/ms.volume()<1.1:
+                if k<.45 and p['bev']: print('biseau',k,p['seg'],p['nom'],p['cls'])
+                if k>=.45 or not p['bev'] or pire is None: return np.array(m.vertices),np.array(m.faces)
+                break
+        if k==.25 and pire: break
+    if pire: print('~',pire[0],pire[1],p['seg'],p['nom']); return pire[2],pire[3]
+    me=ms.to_mesh(); print('BRUT',p['seg'],p['nom'],p['cls']); return np.array(me.vert_properties)[:,:3],np.array(me.tri_verts)
+def morceaux(v,t):
+    m=trimesh.Trimesh(v,t,process=False); c=m.split(only_watertight=False,repair=False)
+    if len(c)<2: return v,t
+    g=[x for x in c if x.volume>40]
+    if len(g)==len(c) or not g: return v,t
+    x=trimesh.util.concatenate(g); return np.array(x.vertices),np.array(x.faces)
+def monde(P):
+    o=[]
+    for p in P:
+        if p['m'] is None or not p['m'].num_tri(): p['m']=None; print('vide',p['seg'],p['nom']); continue
+        v,t=propre(p); v,t=morceaux(v,t); v=v*[1,-1,1]; t=t[:,::-1]; p['v'],p['t']=v,t; o.append((p['cls'],v,t))
+        if p['mir']: o.append((p['cls'],v*[-1,1,1],t[:,::-1]))
+    return o
+if __name__=='__main__':
+    t0=time.time()
+    if len(sys.argv)<3:
+        for m in sys.argv[1].split(','): importlib.import_module(m)
+    if len(sys.argv)<3:
+        resout(lib.P); print('resout',round(time.time()-t0,1)); degage(lib.P); t1=time.time()
+        for p in lib.P:
+            if p['nom']=='coeur' and p['m'] is not None:
+                if p['seg'] in lib.CR: c=lib.CR[p['seg']]
+                elif p['seg'] in('bassin','tete'):
+                    x=p['m'].bounding_box(); c0=[(x[i]+x[i+3])/2 for i in range(3)]; k=[1-12/(x[i+3]-x[i]) for i in range(3)]; c=p['m'].translate([-v for v in c0]).scale(k).translate(c0)
+                else: continue
+                if p['seg']=='cuisse': c=c.split_by_plane((0,0,-1),-1006.)[0]
+                p['m']=p['m']-c; p['m'].num_tri()
+        for p in lib.P:
+            if p['seg']=='cuisse' and p['nom'][:5]=='coque': p['m']=p['m']-(cyl((92,7.8,974),(140,7.8,974),33)+cyl((92,7.8,962),(140,7.8,962),33)+hull([(x,7.8+33*i,z) for x in(92,140) for i in(-1,1) for z in(962,974)])); p['m'].num_tri()
+        for p in lib.P:
+            if p['seg']=='cuisse' and p['nom']=='facade': p['m']=p['m'].split_by_plane((0,1,0),32.)[0]
+        relabel(lib.P); o_,d_=AX['rot_b']; 
+        for p in lib.P:
+            if p['cls']=='K' and p['m'] is not None and p['seg'] in('delto','bras') and p['nom'] in('tete_ep','coeur'):
+                p['m']=p['m'].split_by_plane(tuple(d_),float(np.dot(o_,d_)+(46 if p['seg']=='delto' else 54)))[1 if p['seg']=='delto' else 0]; p['m'].num_tri()
+        vis=list(lib.P); n0=len(vis); internes(); loge(vis,lib.P[n0:]); print('logement',round(time.time()-t1,1),flush=True); (sys.exit() if os.environ.get('STOP') else 0); jeux(lib.P)
+        sauve(lib.P,'/tmp/t/jeux.pkl')
+    if len(sys.argv)<4:
+        lib.P[:]=lit('/tmp/t/jeux.pkl')
+        for p in lib.P:
+            if p['m'] is not None:
+                c=[x for x in p['m'].decompose() if x.volume()>60]; p['m']=Manifold.compose(c) if c else None
+        finitions(lib.P)
+        if not os.environ.get('NOC'): course(lib.P)
+        print('course',round(time.time()-t0,1))
+        sauve(lib.P,'/tmp/t/etape.pkl')
+    lib.P[:]=lit('/tmp/t/etape.pkl')
+    o=monde(lib.P); print(len(lib.P),'pièces',sum(len(t) for _,_,t in o),'tri',round(time.time()-t0,1),'s')
+    pickle.dump([{k:p[k] for k in('seg','nom','cls','mir','v','t')} for p in lib.P if p['m'] is not None],open('/tmp/t/m.pkl','wb')); pickle.dump(o,open('/tmp/t/o.pkl','wb'))

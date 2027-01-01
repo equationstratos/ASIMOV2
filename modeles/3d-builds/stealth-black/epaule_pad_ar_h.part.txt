@@ -1,0 +1,9 @@
+partdown 3
+part "Épaule arrière (fixe), épaule" {
+  material "PETG"
+  color "#2e2f34"
+  made by print(walls: 3, infill: 15)
+  corps = import("epaule_pad_ar_h.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

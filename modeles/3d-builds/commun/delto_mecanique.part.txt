@@ -1,0 +1,11 @@
+partdown 3
+part "Mécanique, deltoïde" {
+  material "PETG"
+  color "#141519"
+  made by print(walls: 3, infill: 15)
+  corps = import("delto_mecanique.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame axe = place(origin: [208.300 mm, 19.500 mm, 1417.000 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame vers_bras_rotation = place(origin: [208.300 mm, 19.500 mm, 1417.000 mm], z: [0.2792395, 0.01074705, -0.9601613], x: [0.9602215, -0.00312532, 0.279222])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Mécanique, hanche" {
+  material "PETG"
+  color "#141519"
+  made by print(walls: 3, infill: 15)
+  corps = import("hanche_mecanique.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame axe = place(origin: [85.800 mm, -7.800 mm, 974.000 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame vers_hanche_roulis = place(origin: [152.000 mm, -18.000 mm, 930.000 mm], z: [0, -1, 0], x: [0, 0, 1])
+}

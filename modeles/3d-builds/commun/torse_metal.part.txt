@@ -1,0 +1,8 @@
+partdown 3
+part "Bagues métal, torse" {
+  material "6061 aluminum"
+  color "#8b8e95"
+  corps = import("torse_metal.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

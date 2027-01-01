@@ -1,0 +1,12 @@
+partdown 3
+part "Mécanique centrale, bassin" {
+  material "PETG"
+  color "#141519"
+  made by print(walls: 3, infill: 15)
+  corps = import("bassin_mecanique_c.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame vers_taille = place(origin: [0.000 mm, -23.400 mm, 1140.860 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hanche_tangage_g = place(origin: [85.800 mm, -7.800 mm, 974.000 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame hanche_tangage_d = place(origin: [-85.800 mm, -7.800 mm, 974.000 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

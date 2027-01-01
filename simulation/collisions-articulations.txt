@@ -1,0 +1,57 @@
+repos []
+== taille 0 paires
+== cou 0 paires
+== tang_c 0 paires
+== epaule 0 paires
+== roulis_e 41 paires
+    ('hanche_g', 'coeur', 'avbras_g', 'coeur') angles -16 -> -16 max 4132
+    ('hanche_g', 'coque0', 'avbras_g', 'coeur') angles -16 -> -16 max 4108
+    ('cuisse_g', 'coque0', 'main_g', 'paume') angles -16 -> -16 max 2797
+    ('hanche_g', 'coque0', 'avbras_g', 'coque0') angles -16 -> -16 max 1354
+    ('cuisse_g', 'coeur', 'main_g', 'd3_ph0') angles -16 -> -16 max 1192
+    ('hanche_g', 'liaison', 'avbras_g', 'coque0') angles -16 -> -16 max 1173
+    ('cuisse_g', 'fil_cuisse', 'main_g', 'paume') angles -16 -> -16 max 1159
+    ('hanche_g', 'losange', 'avbras_g', 'incr') angles -16 -> -16 max 1107
+    ('hanche_g', 'coeur', 'avbras_g', 'coque0') angles -16 -> -16 max 1023
+    ('hanche_g', 'coque0', 'avbras_g', 'incr') angles -16 -> -16 max 761
+    ('cuisse_g', 'coque0', 'main_g', 'd3_ph2') angles -16 -> -16 max 493
+    ('bassin', 'crete', 'avbras_g', 'coque0') angles -16 -> -16 max 484
+    ('cuisse_g', 'facade', 'main_g', 'd3_ph0') angles -16 -> -16 max 443
+    ('cuisse_g', 'coque0', 'main_g', 'd2_ph0') angles -16 -> -16 max 403
+== rot_b 140 paires
+    ('pivot_g', 'm_rotation', 'main_g', 'paume') angles 54 -> 78 max 17955
+    ('hanche_g', 'm_roulis_a', 'avbras_g', 'coque0') angles 54 -> 90 max 10831
+    ('hanche_g', 'losange', 'avbras_g', 'coeur') angles 54 -> 90 max 9445
+    ('cuisse_g', 'coque0', 'main_g', 'paume') angles 48 -> 84 max 7937
+    ('hanche_g', 'losange', 'avbras_g', 'coque0') angles 48 -> 90 max 7182
+    ('hanche_g', 'm_roulis_a', 'avbras_g', 'coeur') angles 60 -> 84 max 6903
+    ('cuisse_g', 'coeur', 'main_g', 'paume') angles 48 -> 78 max 6247
+    ('hanche_g', 'losange', 'main_g', 'arbre') angles 72 -> 84 max 4641
+    ('hanche_g', 'coeur', 'avbras_g', 'coque0') angles 48 -> 90 max 4342
+    ('hanche_g', 'losange', 'avbras_g', 'incr') angles 60 -> 90 max 3891
+    ('hanche_g', 'coeur', 'avbras_g', 'coeur') angles 54 -> 84 max 3574
+    ('hanche_g', 'coque0', 'main_g', 'paume') angles 48 -> 90 max 3279
+    ('pivot_g', 'm_rotation', 'main_g', 'd0_ph0') angles 54 -> 72 max 2914
+    ('hanche_g', 'coque0', 'avbras_g', 'coeur') angles 48 -> 84 max 2659
+== coude 0 paires
+== poignet 0 paires
+== hanche 0 paires
+== roulis_h 444 paires
+    ('cuisse_d', 'm_genou', 'tibia_g', 'm_cheville_a') angles -45 -> -33 max 229389
+    ('tibia_d', 'm_cheville_a', 'tibia_g', 'm_cheville_b') angles -39 -> -33 max 223058
+    ('tibia_d', 'berceau', 'tibia_g', 'berceau') angles -45 -> -21 max 104800
+    ('pied_d', 'coeur', 'pied_g', 'semelle') angles -21 -> -15 max 76930
+    ('tibia_d', 'berceau', 'tibia_g', 'm_cheville_a') angles -45 -> -33 max 53745
+    ('tibia_d', 'm_cheville_b', 'tibia_g', 'berceau') angles -33 -> -27 max 46545
+    ('pied_d', 'talon', 'pied_g', 'semelle') angles -21 -> -15 max 35558
+    ('pied_d', 'semelle_a', 'pied_g', 'semelle') angles -21 -> -15 max 33483
+    ('tibia_d', 'berceau', 'tibia_g', 'm_cheville_b') angles -45 -> -33 max 33208
+    ('tibia_d', 'genou_i', 'tibia_g', 'm_cheville_a') angles -39 -> -33 max 33122
+    ('pied_d', 'cou_pied', 'pied_g', 'semelle') angles -21 -> -21 max 32921
+    ('tibia_d', 'coeur', 'tibia_g', 'm_cheville_b') angles -45 -> -27 max 32618
+    ('cuisse_d', 'm_genou', 'tibia_g', 'coeur') angles -45 -> -33 max 30106
+    ('tibia_d', 'm_cheville_a', 'tibia_g', 'coeur') angles -45 -> -27 max 29989
+== rot_h 0 paires
+== genou 0 paires
+== cheville 0 paires
+== roulis_c 0 paires

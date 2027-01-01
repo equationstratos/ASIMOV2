@@ -1,0 +1,15 @@
+bras 0 /300 poses avec contact
+jambe 60 /300 poses avec contact
+   47 ('bassin', 'coeur', 'cuisse_g', 'coque0') (8572, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   35 ('bassin', 'boucle_bas', 'cuisse_g', 'coque0') (14128, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   30 ('bassin', 'm_hanche', 'cuisse_g', 'coque0') (6971, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   27 ('bassin', 'coeur', 'cuisse_g', 'coeur') (9716, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   26 ('bassin', 'boucle', 'cuisse_g', 'coque0') (1057, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   23 ('bassin', 'boucle_bas', 'cuisse_g', 'coeur') (9061, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   22 ('bassin', 'boucle', 'cuisse_g', 'coeur') (5859, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   19 ('bassin', 'dh_a', 'pivot_g', 'plaque') (3733, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   19 ('bassin', 'dh_ma', 'pivot_g', 'plaque') (234, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   16 ('bassin', 'dh_a', 'cuisse_g', 'coeur') (187, {'hanche_g': -80, 'roulis_h_g': -27, 'rot_h_g': -39, 'genou_g': 39, 'cheville_g': 18, 'roulis_c_g': -6})
+   14 ('bassin', 'dh_a', 'pivot_g', 'm_rotation') (6975, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+   14 ('bassin', 'boucle_bas', 'cuisse_g', 'traverse') (1873, {'hanche_g': -80, 'roulis_h_g': -42, 'rot_h_g': -35, 'genou_g': 22, 'cheville_g': -18, 'roulis_c_g': 2})
+tete 0 /300 poses avec contact

@@ -1,0 +1,21 @@
+masse 57.0 CdM [-0.    -0.009  0.947]
+IK erreur max 9.980761838390915e-06
+{'epaule_g': (-9.8, 9.8), 'roulis_e_g': (5.7, 5.7), 'epaule_d': (-9.8, 9.8), 'roulis_e_d': (5.7, 5.7), 'hanche_g': (-23.8, 5.6), 'roulis_h_g': (-8.2, 2.8), 'rot_h_g': (-0.8, 1.2), 'genou_g': (7.9, 35.2), 'cheville_g': (-19.6, 3.5), 'roulis_c_g': (-2.9, 8.3), 'hanche_d': (-24.3, 7.5), 'roulis_h_d': (-8.6, 2.4), 'rot_h_d': (-0.8, 1.6), 'genou_d': (5.6, 35.3), 'cheville_d': (-19.5, 5.5), 'roulis_c_d': (-2.5, 8.7)}
+temps 37.30000000000377 12 [ -1.2  11.   -2.2 -16.8   3.4  -0.1   0.3  12.9  -1.8 -13.1   5.   -0.6] [ -1.2  11.   -2.2 -16.8   3.4  -0.1   0.3  12.9  -1.8 -13.1   5.   -0.6] [ -2.6 -13.    2.5  20.3  -4.1   0.1  -5.4 -15.    2.   16.1  -5.7   0.6] [-3.8 -2.1  0.2  3.5 -0.7 -0.  -5.2 -2.1  0.2  3.1 -0.7 -0. ] [ -8.9  -2.9   0.5  18.   -9.1   2.9 -10.5  -3.    0.6  18.   -7.5   3. ] 0 25 0
+SCORE 99 6.1
+tient debout 37.3 s avance 6.10 m écart DCM max [0.021 0.097] inclinaison max 2.3°
+taille     crête   15.8 / 200   efficace   7.5 / 44
+cou        crête    0.1 / 36   efficace   0.0 / 12
+tang_c     crête    0.2 / 36   efficace   0.1 / 12
+epaule     crête    8.2 / 120   efficace   3.0 / 40
+roulis_e   crête    3.7 / 75   efficace   2.4 / 25
+rot_b      crête    0.5 / 75   efficace   0.3 / 25
+coude      crête    1.8 / 75   efficace   0.9 / 25
+poignet    crête    0.0 / 36   efficace   0.0 / 12
+hanche     crête   94.9 / 320   efficace  53.4 / 72
+roulis_h   crête  142.3 / 320   efficace  53.9 / 72
+rot_h      crête   42.6 / 200   efficace  13.3 / 44
+genou      crête  108.8 / 200   efficace  40.1 / 44
+cheville   crête   89.8 / 240   efficace  21.5 / 80
+roulis_c   crête   18.8 / 87   efficace   4.6 / 29
+angles réels {'hanche_g': (-24.7, -1.2), 'roulis_h_g': (-8.2, 3.1), 'rot_h_g': (-0.9, 1.7), 'genou_g': (11.4, 35.3), 'cheville_g': (-19.3, -2.4), 'roulis_c_g': (-3.1, 8.2)}

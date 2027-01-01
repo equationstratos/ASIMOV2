@@ -1,0 +1,13 @@
+partdown 3
+part "Mécanique centrale, torse" {
+  material "PETG"
+  color "#141519"
+  made by print(walls: 3, infill: 15)
+  corps = import("torse_mecanique_c.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame axe = place(origin: [0.000 mm, -23.400 mm, 1140.860 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame vers_cou_rotation = place(origin: [0.000 mm, -14.040 mm, 1504.340 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame epaule_tangage_g = place(origin: [163.800 mm, 19.500 mm, 1427.900 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame epaule_tangage_d = place(origin: [-163.800 mm, 19.500 mm, 1427.900 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

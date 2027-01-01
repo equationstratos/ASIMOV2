@@ -1,0 +1,8 @@
+partdown 3
+part "Structure, jambe" {
+  material "6061 aluminum"
+  color "#33363d"
+  corps = import("tibia_structure.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

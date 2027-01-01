@@ -1,0 +1,9 @@
+partdown 3
+part "Dorsale, torse" {
+  material "PETG"
+  color "#d9dbdf"
+  made by print(walls: 3, infill: 15)
+  corps = import("torse_dos.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

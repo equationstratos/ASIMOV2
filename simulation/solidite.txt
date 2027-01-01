@@ -1,0 +1,23 @@
+pivot [[114.0, -62.0, 851.0], [190.0, 26.0, 950.0]]
+   marche                 7158 éléments, contrainte 99,8% 22 MPa, max 47 MPa en [175.  20. 859.], déplacement 0.03 mm, conv 0
+   choc                   7158 éléments, contrainte 99,8% 75 MPa, max 123 MPa en [175.  20. 859.], déplacement 0.12 mm, conv 0
+hanche [[90.0, -44.0, 950.0], [196.0, 18.0, 997.0]]
+   marche                 7218 éléments, contrainte 99,8% 4 MPa, max 6 MPa en [111. -30. 976.], déplacement 0.01 mm, conv 0
+   choc                   7218 éléments, contrainte 99,8% 9 MPa, max 12 MPa en [111. -30. 976.], déplacement 0.03 mm, conv 0
+cuisse [[108.0, -75.0, 603.0], [196.0, 27.0, 781.0]]
+   morceaux [np.int64(18759), np.int64(3)]
+   marche                 18759 éléments, contrainte 99,8% 24 MPa, max 48 MPa en [152.  13. 757.], déplacement 0.06 mm, conv 0
+   choc                   18759 éléments, contrainte 99,8% 49 MPa, max 95 MPa en [152.  13. 757.], déplacement 0.11 mm, conv 0
+tibia [[105.0, -54.0, 112.0], [203.0, 67.0, 635.0]]
+   morceaux [np.int64(48307), np.int64(15), np.int64(4), np.int64(3)]
+   marche                 48307 éléments, contrainte 99,8% 55 MPa, max 93 MPa en [151. -28. 200.], déplacement 1.54 mm, conv 0
+   choc                   48307 éléments, contrainte 99,8% 126 MPa, max 209 MPa en [151. -28. 200.], déplacement 3.60 mm, conv 0
+croix [[128.0, -36.0, 104.0], [176.0, 16.0, 138.0]]
+   marche                 2478 éléments, contrainte 99,8% 93 MPa, max 101 MPa en [167.  -5. 120.], déplacement 0.03 mm, conv 0
+   choc                   2478 éléments, contrainte 99,8% 208 MPa, max 223 MPa en [167.  -5. 120.], déplacement 0.07 mm, conv 0
+pied [[124.0, -135.0, 27.0], [180.0, 16.0, 134.0]]
+   marche                 14472 éléments, contrainte 99,8% 11 MPa, max 18 MPa en [155. -49.  63.], déplacement 0.07 mm, conv 0
+   choc                   14472 éléments, contrainte 99,8% 14 MPa, max 24 MPa en [155. -49.  63.], déplacement 0.10 mm, conv 0
+delto [[189.0, -30.0, 1354.0], [246.0, 60.0, 1431.0]]
+   bras tendu + 2 kg      6370 éléments, contrainte 99,8% 16 MPa, max 19 MPa en [ 238.   52. 1388.], déplacement 0.02 mm, conv 0
+   choc                   6370 éléments, contrainte 99,8% 44 MPa, max 53 MPa en [ 238.   52. 1388.], déplacement 0.05 mm, conv 0

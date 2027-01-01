@@ -1,0 +1,11 @@
+partdown 3
+part "Mécanique centrale, cou" {
+  material "PETG"
+  color "#141519"
+  made by print(walls: 3, infill: 15)
+  corps = import("cou_mecanique_c.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame axe = place(origin: [0.000 mm, -14.040 mm, 1504.340 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame vers_tete_tangage = place(origin: [0.000 mm, -24.960 mm, 1642.400 mm], z: [1, 0, 0], x: [0, 0, 1])
+}
