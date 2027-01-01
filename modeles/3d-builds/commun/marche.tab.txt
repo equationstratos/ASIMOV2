@@ -1,22 +1,26 @@
 {
  "title": "Marche",
- "about": "Rejoue la marche calculée en simulation physique",
+ "about": "Rejoue la marche apprise en simulation",
  "show": "model",
  "format": "4.163",
  "headline": "Marche simulée, {v as speed (m/s):2}",
- "note": "Mouvement enregistré dans une simulation physique (65 kg, 8 pas sur 60), rejoué à l'échelle réelle. Aucun robot n'a été construit ni testé.",
+ "note": "Mouvement appris par des centaines de robots simulés (65 kg), puis enregistré. Aucun robot n'a été construit ni testé.",
  "look": [
   0.75,
   -1,
   0.18
  ],
  "let": {
-  "v": "0.172 m/s",
+  "v": "1.201 m/s",
   "taille": "a_taille(temps)",
   "epaule_tangage_g": "a_epaule_tangage_g(temps)",
   "epaule_roulis_g": "a_epaule_roulis_g(temps)",
+  "bras_rotation_g": "a_bras_rotation_g(temps)",
+  "coude_g": "a_coude_g(temps)",
   "epaule_tangage_d": "a_epaule_tangage_d(temps)",
   "epaule_roulis_d": "a_epaule_roulis_d(temps)",
+  "bras_rotation_d": "a_bras_rotation_d(temps)",
+  "coude_d": "a_coude_d(temps)",
   "hanche_tangage_g": "a_hanche_tangage_g(temps)",
   "hanche_roulis_g": "a_hanche_roulis_g(temps)",
   "hanche_rotation_g": "a_hanche_rotation_g(temps)",
@@ -37,8 +41,8 @@
    "axis": "x",
    "about": [
     0,
-    0,
-    0
+    "-7.8 mm",
+    "974 mm"
    ]
   },
   {
@@ -47,8 +51,8 @@
    "axis": "y",
    "about": [
     0,
-    0,
-    0
+    "-7.8 mm",
+    "974 mm"
    ]
   },
   {
@@ -57,8 +61,8 @@
    "axis": "z",
    "about": [
     0,
-    0,
-    0
+    "-7.8 mm",
+    "974 mm"
    ]
   },
   {
@@ -76,7 +80,7 @@
    "slider": "temps",
    "range": [
     0,
-    "4.64 s"
+    "4.298 s"
    ],
    "start": 0,
    "shownAs": "time",
@@ -86,19 +90,19 @@
    "name": "Genou gauche",
    "value": "{c_genou(temps) as torque}",
    "bar": "c_genou(temps) / 200 N·m",
-   "note": "Barre pleine = couple maximal du moteur, 200 N·m."
+   "note": "Barre pleine = couple maximal, 200 N·m."
   },
   {
-   "name": "Hanche, côté",
+   "name": "Hanche gauche",
    "value": "{c_hanche(temps) as torque}",
    "bar": "c_hanche(temps) / 320 N·m",
-   "note": "Barre pleine = couple maximal du moteur, 320 N·m."
+   "note": "Barre pleine = couple maximal, 320 N·m."
   },
   {
    "name": "Cheville gauche",
    "value": "{c_chev(temps) as torque}",
    "bar": "c_chev(temps) / 240 N·m",
-   "note": "Barre pleine = couple maximal des deux moteurs, 240 N·m."
+   "note": "Barre pleine = couple maximal, 240 N·m."
   }
  ],
  "charts": [
@@ -109,7 +113,7 @@
    "label": "Temps",
    "yrange": [
     0,
-    "160 N·m"
+    "120 N·m"
    ],
    "lines": [
     {

@@ -1,0 +1,12 @@
+# marche à 1,2 m/s
+1.2 m/s poussée 100 N : debout 144/144 (57/65/72 kg : [48 48 48] sur 48) ; directions faibles []
+1.2 m/s poussée 150 N : debout 144/144 (57/65/72 kg : [48 48 48] sur 48) ; directions faibles []
+1.2 m/s poussée 200 N : debout 144/144 (57/65/72 kg : [48 48 48] sur 48) ; directions faibles []
+1.2 m/s poussée 300 N : debout 134/144 (57/65/72 kg : [42 44 48] sur 48) ; directions faibles [0, 45, 90, 135]
+1.2 m/s poussée 400 N : debout 104/144 (57/65/72 kg : [31 35 38] sur 48) ; directions faibles [0, 45, 90, 135, 180, 225, 315]
+# course à 2,5 m/s
+2.5 m/s poussée 100 N : debout 144/144 (57/65/72 kg : [48 48 48] sur 48) ; directions faibles []
+2.5 m/s poussée 150 N : debout 144/144 (57/65/72 kg : [48 48 48] sur 48) ; directions faibles []
+2.5 m/s poussée 200 N : debout 144/144 (57/65/72 kg : [48 48 48] sur 48) ; directions faibles []
+2.5 m/s poussée 300 N : debout 144/144 (57/65/72 kg : [48 48 48] sur 48) ; directions faibles []
+2.5 m/s poussée 400 N : debout 144/144 (57/65/72 kg : [48 48 48] sur 48) ; directions faibles []

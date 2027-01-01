@@ -1,0 +1,1 @@
+python ppo.py course4 '{"P":{"push":120,"v0":1.5,"v1":2.6,"duty0":0.42,"duty1":0.38,"f0":1.45,"f1":1.6,"hsw":0.12,"coude":-0.9},"W":{"vitesse":3.5,"saccade":0.015,"couple":0.05,"contact":2.0,"hauteur_pied":0.5,"glisse":0.3,"choc":4,"vit_moteur":0.5,"tangue":0.05,"bras":0.6},"E":{"duree":5000,"verb":25,"depart":"ck/course3_a.pkl","seed":13,"ls":0.4}}' > course4.log 2>&1

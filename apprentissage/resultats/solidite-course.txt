@@ -1,0 +1,12 @@
+croix [[128.0, -36.0, 104.0], [176.0, 16.0, 138.0]]
+   course                 2478 éléments, contrainte 99,8% 121 MPa, max 136 MPa en [167.  -2. 122.], déplacement 0.04 mm, conv 0
+pied [[124.0, -135.0, 27.0], [180.0, 16.0, 134.0]]
+   course                 14472 éléments, contrainte 99,8% 29 MPa, max 49 MPa en [155. -49.  63.], déplacement 0.18 mm, conv 0
+pivot [[114.0, -62.0, 851.0], [190.0, 26.0, 950.0]]
+   course                 7158 éléments, contrainte 99,8% 43 MPa, max 99 MPa en [175.  20. 859.], déplacement 0.06 mm, conv 0
+cuisse [[108.0, -75.0, 603.0], [196.0, 27.0, 781.0]]
+   morceaux [np.int64(18759), np.int64(3)]
+   course                 18759 éléments, contrainte 99,8% 51 MPa, max 104 MPa en [127.   1. 779.], déplacement 0.12 mm, conv 0
+tibia [[105.0, -54.0, 112.0], [203.0, 67.0, 635.0]]
+   morceaux [np.int64(48307), np.int64(15), np.int64(4), np.int64(3)]
+   course                 48307 éléments, contrainte 99,8% 82 MPa, max 155 MPa en [179.   7. 225.], déplacement 2.70 mm, conv 0

@@ -37,24 +37,26 @@ Ces plages reprennent celles des fichiers officiels d'Asimov v1.
 
 Aucun contact pour chaque articulation seule, sauf trois cas : bras pendant ramené vers le corps, avant-bras fortement tourné quand le bras pend (main contre cuisse), et jambe ramenée vers l'intérieur au-delà d'environ 15° (jambe contre jambe). Le robot d'origine a les mêmes contacts. Détail dans `simulation/collisions-*.txt`.
 
-### Marche simulée (MuJoCo)
+### Marche et course apprises (MuJoCo)
 
-![Marche](images/asimov2-marche.png)
+![Marche et course](images/asimov2-marche-course-apprises.png)
 
-60 pas, 5,8 m en 37 s (environ 0,17 m/s), sans chute, à 57, 65 et 72 kg, sur sol plat et parfait. Une poussée latérale de 100 N est encaissée des deux côtés ; à 150 N le robot tombe d'un côté.
+1 024 robots simulés ont appris par essai et erreur. La marche retenue va de 0,2 à 1,5 m/s et la course, avec les deux pieds en l'air environ 20 % du temps, de 1,4 à 3,1 m/s. Dans les contrôles, 100 robots sur 100 restent debout et la course encaisse 400 N pendant un dixième de seconde dans huit directions.
 
-Limite connue : le genou demande 46 N·m en moyenne quadratique pour 44 N·m en continu d'après la fiche du moteur.
+Limites principales : en course, la hanche dépasse le couple continu de son moteur dès environ 2,5 m/s, donc seulement de courtes durées ; une semelle souple est supposée ; la fatigue n'est pas calculée. Résultats complets, code et page de simulation en direct : [`apprentissage/`](apprentissage/README.md).
+
+L'ancienne marche calculée (0,17 m/s, tombe à 150 N de poussée latérale, 46 N·m efficaces au genou pour 44 en continu) reste dans `simulation/` et dans l'onglet « Ancienne marche » des projets 3D Builds.
 
 ### Solidité (éléments finis, aluminium 6061-T6, limite élastique d'environ 276 MPa)
 
-| Pièce | Marche, pic (MPa) | Choc, pic (MPa) |
-|---|---|---|
-| Pivot de hanche | 47 | 123 |
-| Cuisse | 48 | 95 |
-| Tibia | 93 | 209 |
-| Croix de cheville | 101 | 223 |
-| Pied | 18 | 24 |
-| Étrier d'épaule | 18 | 51 |
+| Pièce | Ancienne marche, pic (MPa) | Choc, pic (MPa) | Course, pic (MPa) |
+|---|---|---|---|
+| Pivot de hanche | 47 | 123 | 99 |
+| Cuisse | 48 | 95 | 104 |
+| Tibia | 93 | 209 | 155 |
+| Croix de cheville | 101 | 223 | 136 |
+| Pied | 18 | 24 | 49 |
+| Étrier d'épaule | 18 | 51 | non calculé |
 
 Sur le pivot, changer la finesse du maillage déplace le résultat d'environ 20 % : prenez ces chiffres comme des ordres de grandeur. La croix de cheville gagnerait à être en acier. Le « choc » correspond à 2,5 fois le poids avec les moteurs à leur couple maximal. La fatigue, les vis et les roulements ne sont pas calculés.
 
@@ -68,7 +70,8 @@ Vis, câblage, jeu des engrenages, échauffement, capteurs, retards de commande,
 - `modeles/stl/` : toutes les pièces en STL, en millimètres, communes aux six coloris.
 - `modeles/3d-builds/` : les projets 3D Builds. `commun/` contient ce que partagent les six coloris ; `./assembler.sh gris-cyan SORTIE` recompose un projet complet.
 - `generateur/` : le code Python qui dessine le robot et fait les calculs (voir `generateur/README.md`).
-- `simulation/` : résultats de marche, de poussée, de collision et de solidité.
+- `apprentissage/` : marche et course apprises, code, politiques, page en direct.
+- `simulation/` : résultats de l'ancienne marche, de poussée, de collision et de solidité.
 - `images/` : rendus.
 - `anciens/` : versions précédentes, modèles et générateurs, gardés comme historique. Ils ne suivent pas les corrections ci-dessus.
 

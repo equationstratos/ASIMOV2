@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 generateur/o.pkl
+apprentissage/env.so
+apprentissage/ck/

@@ -1,0 +1,3 @@
+import fs from"fs";import charge from"./node_modules/@mujoco/mujoco/mujoco.js";const{Robot,prepare,cerveau}=await import("./page/robot.js");
+const mj=await charge(),x=JSON.parse(fs.readFileSync("page/robot.xml.json")).xml,g=JSON.parse(fs.readFileSync("page/generations.json"));prepare(mj,x);
+for(const s of g.scenes.filter(s=>s.robots.length===1)){const r=new Robot(cerveau(g.liste[s.robots[0]]),0);r.v=s.v;let m=0;const t=performance.now();for(let i=0;i<3000;i++){r.pas();m=Math.max(m,Math.abs(r.d.qpos[0]))}console.log(s.nom,g.liste[s.robots[0]].nom,"60 s :",r.dist.toFixed(0),"m, écart final",r.d.qpos[0].toFixed(2),"max",m.toFixed(2),"tombé",r.ko,"calcul",((performance.now()-t)/1000).toFixed(1),"s")}

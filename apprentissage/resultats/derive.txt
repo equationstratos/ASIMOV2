@@ -1,0 +1,6 @@
+1.2 m/s, retour 0: 71 m parcourus, écart moyen +0.10 m (vers la gauche si +), écart type 2.05, max 4.66, debout 64/64
+1.2 m/s, retour 0.3: 71 m parcourus, écart moyen +0.03 m (vers la gauche si +), écart type 0.16, max 0.35, debout 64/64
+1.2 m/s, retour 0.6: 71 m parcourus, écart moyen +0.02 m (vers la gauche si +), écart type 0.13, max 0.28, debout 64/64
+2.3 m/s, retour 0: 131 m parcourus, écart moyen +0.15 m (vers la gauche si +), écart type 2.43, max 6.78, debout 64/64
+2.3 m/s, retour 0.3: 131 m parcourus, écart moyen +0.02 m (vers la gauche si +), écart type 0.13, max 0.36, debout 64/64
+2.3 m/s, retour 0.6: 131 m parcourus, écart moyen +0.01 m (vers la gauche si +), écart type 0.07, max 0.22, debout 64/64

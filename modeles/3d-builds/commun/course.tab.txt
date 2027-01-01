@@ -1,0 +1,136 @@
+{
+ "title": "Course",
+ "about": "Rejoue la course apprise en simulation",
+ "show": "model",
+ "format": "4.163",
+ "headline": "Course simulée, {v as speed (m/s):2}",
+ "note": "Les deux pieds sont en l'air 27 % du temps. Mouvement appris par des centaines de robots simulés (65 kg), puis enregistré. Aucun robot n'a été construit ni testé.",
+ "look": [
+  0.75,
+  -1,
+  0.18
+ ],
+ "let": {
+  "v": "2.444 m/s",
+  "taille": "a_taille(temps)",
+  "tete_tangage": "a_tete_tangage(temps)",
+  "epaule_tangage_g": "a_epaule_tangage_g(temps)",
+  "epaule_roulis_g": "a_epaule_roulis_g(temps)",
+  "bras_rotation_g": "a_bras_rotation_g(temps)",
+  "coude_g": "a_coude_g(temps)",
+  "epaule_tangage_d": "a_epaule_tangage_d(temps)",
+  "epaule_roulis_d": "a_epaule_roulis_d(temps)",
+  "bras_rotation_d": "a_bras_rotation_d(temps)",
+  "coude_d": "a_coude_d(temps)",
+  "hanche_tangage_g": "a_hanche_tangage_g(temps)",
+  "hanche_roulis_g": "a_hanche_roulis_g(temps)",
+  "hanche_rotation_g": "a_hanche_rotation_g(temps)",
+  "genou_g": "a_genou_g(temps)",
+  "cheville_g": "a_cheville_g(temps)",
+  "cheville_roulis_g": "a_cheville_roulis_g(temps)",
+  "hanche_tangage_d": "a_hanche_tangage_d(temps)",
+  "hanche_roulis_d": "a_hanche_roulis_d(temps)",
+  "hanche_rotation_d": "a_hanche_rotation_d(temps)",
+  "genou_d": "a_genou_d(temps)",
+  "cheville_d": "a_cheville_d(temps)",
+  "cheville_roulis_d": "a_cheville_roulis_d(temps)"
+ },
+ "moves": [
+  {
+   "parts": "all",
+   "turn": "rx(temps)",
+   "axis": "x",
+   "about": [
+    0,
+    "-7.8 mm",
+    "974 mm"
+   ]
+  },
+  {
+   "parts": "all",
+   "turn": "ry(temps)",
+   "axis": "y",
+   "about": [
+    0,
+    "-7.8 mm",
+    "974 mm"
+   ]
+  },
+  {
+   "parts": "all",
+   "turn": "rz(temps)",
+   "axis": "z",
+   "about": [
+    0,
+    "-7.8 mm",
+    "974 mm"
+   ]
+  },
+  {
+   "parts": "all",
+   "by": [
+    "px(temps)",
+    "py(temps)",
+    "pz(temps)"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "name": "Temps",
+   "slider": "temps",
+   "range": [
+    0,
+    "4.508 s"
+   ],
+   "start": 0,
+   "shownAs": "time",
+   "loop": true
+  },
+  {
+   "name": "Genou gauche",
+   "value": "{c_genou(temps) as torque}",
+   "bar": "c_genou(temps) / 200 N·m",
+   "note": "Barre pleine = couple maximal, 200 N·m."
+  },
+  {
+   "name": "Hanche gauche",
+   "value": "{c_hanche(temps) as torque}",
+   "bar": "c_hanche(temps) / 320 N·m",
+   "note": "Barre pleine = couple maximal, 320 N·m."
+  },
+  {
+   "name": "Cheville gauche",
+   "value": "{c_chev(temps) as torque}",
+   "bar": "c_chev(temps) / 240 N·m",
+   "note": "Barre pleine = couple maximal, 240 N·m."
+  }
+ ],
+ "charts": [
+  {
+   "name": "Couple des moteurs, jambe gauche",
+   "shownAs": "torque",
+   "x": "temps",
+   "label": "Temps",
+   "yrange": [
+    0,
+    "160 N·m"
+   ],
+   "lines": [
+    {
+     "name": "Genou",
+     "y": "c_genou(temps)"
+    },
+    {
+     "name": "Hanche",
+     "y": "c_hanche(temps)"
+    },
+    {
+     "name": "Cheville",
+     "y": "c_chev(temps)"
+    }
+   ]
+  }
+ ],
+ "marks": []
+}

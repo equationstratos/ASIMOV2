@@ -1,0 +1,1 @@
+python ppo.py marche2 '{"P":{"push":220,"v0":0.2,"v1":1.5,"duty0":0.66,"duty1":0.58,"f0":0.7,"f1":1.0},"W":{"vitesse":3,"saccade":0.03,"couple":0.1,"choc":3,"droit":1.0},"E":{"duree":1500,"verb":50,"depart":"ck/marche_a.pkl","seed":21,"ls":0.33}}' > marche2.log 2>&1
