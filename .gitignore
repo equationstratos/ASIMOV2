@@ -3,3 +3,5 @@ __pycache__/
 generateur/o.pkl
 apprentissage/env.so
 apprentissage/ck/
+apprentissage/athletisme/env.so
+apprentissage/athletisme/ck/

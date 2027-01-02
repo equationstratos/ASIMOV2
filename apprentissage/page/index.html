@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Asimov2 en direct</title>
-<meta name="claude:search" content="Simulateur 3D du robot humanoïde Asimov2 : la physique MuJoCo tourne en direct dans la page. On compare plusieurs générations de robots qui apprennent à marcher et à courir, on les pousse, on règle la vitesse. Vue plein écran sur sol à damier, comme la fenêtre de MuJoCo.">
+<meta name="claude:search" content="Simulateur 3D du robot humanoïde Asimov2 : la physique MuJoCo tourne en direct dans la page. On compare plusieurs générations de robots qui apprennent à marcher et à courir, on les pousse, on règle la vitesse. Décor : une piste d'athlétisme de 400 m, avec haies, marches ou planches à activer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}body{color-scheme:dark;background:#35506b;color:#fff;font:500 15px/1.35 Archivo,system-ui,sans-serif;overflow:hidden;touch-action:none}
@@ -10,7 +10,8 @@ h1{font-size:22px;line-height:1.05;font-weight:800;margin:0}header p{margin:3px 
 #et{position:fixed;inset:0;pointer-events:none;overflow:hidden}#et div{position:absolute;left:0;top:0;text-align:center;font-size:13px;font-weight:700;line-height:1.15;white-space:nowrap;text-shadow:0 1px 3px #000c,0 0 2px #000}#et .ko{color:#ffb3a8}
 footer{position:fixed;inset:auto 0 0 0;background:#12202ee8;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:grid;gap:8px}
 .r{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
-#modes{flex-wrap:wrap}#modes button{flex:1 1 auto}button{font:700 15px Archivo,system-ui,sans-serif;color:#fff;background:#2b4259;border:0;border-radius:8px;min-height:44px;padding:0 14px;white-space:nowrap;cursor:pointer;flex:none}button[aria-pressed=true]{background:#fff;color:#12202e}#push{background:#d63a1f}button:focus-visible,input:focus-visible{outline:3px solid #7fd4ff;outline-offset:1px}
+#modes{gap:6px}#modes button{flex:1 1 auto;padding:0 6px;font-size:14px}button{font:700 15px Archivo,system-ui,sans-serif;color:#fff;background:#2b4259;border:0;border-radius:8px;min-height:44px;padding:0 14px;white-space:nowrap;cursor:pointer;flex:none}button[aria-pressed=true]{background:#fff;color:#12202e}#push{background:#d63a1f}button:focus-visible,input:focus-visible{outline:3px solid #7fd4ff;outline-offset:1px}
+[hidden]{display:none!important}.t{flex:none}.seg{display:flex;flex:1;gap:2px;background:#2b4259;border-radius:8px}.seg button{flex:1 1 auto;padding:0 8px;background:none}.seg button[aria-pressed=true]{background:#fff}
 label{display:flex;align-items:center;gap:10px;flex:1;white-space:nowrap}input[type=range]{flex:1;min-width:90px;height:32px;accent-color:#7fd4ff}output{min-width:58px;font-variant-numeric:tabular-nums}
 #note{margin:0;font-size:13px;color:#cfe0ee}#ch{position:fixed;inset:0;display:grid;place-content:center;gap:10px;background:#35506b;text-align:center;padding:24px}#ch progress{width:min(70vw,320px);accent-color:#fff}
 @media(min-width:800px){footer{left:16px;right:auto;bottom:16px;border-radius:12px;width:520px}}
@@ -19,6 +20,8 @@ label{display:flex;align-items:center;gap:10px;flex:1;white-space:nowrap}input[t
 <header><div><h1>Asimov2 en direct</h1><p id="ph">Physique calculée maintenant, sur votre appareil</p></div><div id="chrono"></div></header>
 <footer id="pied"><div class="r" id="modes"></div>
 <div class="r"><label for="v">Vitesse<input type="range" id="v" min="0" max="1.4" step="0.05"><output id="vo"></output></label><button id="ral" aria-pressed="false">Ralenti</button></div>
+<div class="r"><span class="t">Obstacles</span><div class="seg" id="obs"><button data-o="aucun">Aucun</button><button data-o="haies">Haies</button><button data-o="marches">Marches</button><button data-o="planches">Planches</button></div></div>
+<div class="r" id="lh" hidden><label for="h">Hauteur<input type="range" id="h" min="0.1" max="0.3" step="0.01"><output id="ho"></output></label></div>
 <div class="r"><button id="push">Pousser</button><button id="re">Recommencer</button><button id="cam">Changer de vue</button></div><p id="note"></p></footer>
 <div id="ch"><b id="cht">Chargement du robot</b><progress id="chp" max="1" value="0"></progress></div>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>

@@ -1,0 +1,41 @@
+96 robots, masses/sol/gains tirés au hasard, 12 s. Jambes solides (contacts jambe contre jambe).
+Colonnes moteurs : couple efficace / crête moyenne, N·m. ty : -1 rien, 0 haies, 1 marches, 2 planches ; h hauteur (m), k courbure.
+--- obstacles-gen15500
+ v2.4 ty0 h0.15 k0.000: 2.36 m/s debout 95/96 vol 19% choc 5.61 heurts 0.9% écart 0.10 cad -0.07 | hanche:63/194 roulis_h:69/238 rot_h:26/90 genou:42/183 cheville:37/120
+ v2.4 ty0 h0.2 k0.000: 2.35 m/s debout 93/96 vol 20% choc 5.93 heurts 1.1% écart 0.12 cad -0.06 | hanche:64/199 roulis_h:72/249 rot_h:26/102 genou:43/191 cheville:37/120
+ v2.4 ty0 h0.25 k0.000: 2.33 m/s debout 77/96 vol 20% choc 6.36 heurts 1.1% écart 0.16 cad -0.03 | hanche:64/203 roulis_h:73/248 rot_h:27/109 genou:43/190 cheville:37/120
+ v2.4 ty1 h0.1 k0.000: 2.33 m/s debout 96/96 vol 17% choc 4.84 heurts 1.0% écart 0.09 cad -0.08 | hanche:60/176 roulis_h:69/253 rot_h:25/87 genou:38/138 cheville:38/117
+ v2.4 ty2 h0.05 k0.000: 2.28 m/s debout 96/96 vol 13% choc 4.96 heurts 2.9% écart 0.12 cad -0.13 | hanche:59/166 roulis_h:73/238 rot_h:24/86 genou:34/139 cheville:41/117
+ v2.4 ty-1 h0.0 k0.027: 2.38 m/s debout 96/96 vol 19% choc 2.82 heurts 0.0% écart 0.11 cad -0.01 | hanche:65/167 roulis_h:67/213 rot_h:26/85 genou:36/132 cheville:36/115
+--- course-gen5400
+ v4.2 ty-1 h0.0 k0.027: 4.13 m/s debout 96/96 vol 26% choc 3.49 heurts 0.0% écart 0.21 cad +0.03 | hanche:123/285 roulis_h:85/299 rot_h:34/121 genou:54/198 cheville:35/118
+ v3.0 ty-1 h0.0 k0.000: 3.00 m/s debout 96/96 vol 22% choc 3.08 heurts 0.0% écart 0.08 cad -0.02 | hanche:90/231 roulis_h:68/249 rot_h:27/87 genou:41/162 cheville:36/116
+ v2.0 ty-1 h0.0 k0.000: 2.00 m/s debout 96/96 vol 17% choc 2.74 heurts 0.0% écart 0.08 cad -0.03 | hanche:70/190 roulis_h:59/202 rot_h:22/64 genou:36/125 cheville:38/114
+--- solidité, crêtes de la course à 4,2 m/s (3,6 fois le poids), maille 2,5 mm
+croix [[128.0, -36.0, 104.0], [176.0, 16.0, 138.0]]
+   course                 2478 éléments, contrainte 99,8% 125 MPa, max 144 MPa en [167.  -2. 122.], déplacement 0.05 mm, conv 0
+cuisse [[108.0, -75.0, 603.0], [196.0, 27.0, 781.0]]
+   course                 18759 éléments, contrainte 99,8% 64 MPa, max 128 MPa en [127.   1. 779.], déplacement 0.15 mm, conv 0
+pivot [[114.0, -62.0, 851.0], [190.0, 26.0, 950.0]]
+   course                 7158 éléments, contrainte 99,8% 55 MPa, max 124 MPa en [175.  20. 859.], déplacement 0.08 mm, conv 0
+tibia [[105.0, -54.0, 112.0], [203.0, 67.0, 635.0]]
+   course                 48307 éléments, contrainte 99,8% 86 MPa, max 145 MPa en [131.  12. 183.], déplacement 2.38 mm, conv 0
+--- solidité, crêtes des haies (6,4 fois le poids), maille 2,5 mm
+croix [[128.0, -36.0, 104.0], [176.0, 16.0, 138.0]]
+   course                 2478 éléments, contrainte 99,8% 134 MPa, max 153 MPa en [167.  -2. 122.], déplacement 0.05 mm, conv 0
+cuisse [[108.0, -75.0, 603.0], [196.0, 27.0, 781.0]]
+   course                 18759 éléments, contrainte 99,8% 62 MPa, max 126 MPa en [132.   6. 779.], déplacement 0.12 mm, conv 0
+pivot [[114.0, -62.0, 851.0], [190.0, 26.0, 950.0]]
+   course                 7158 éléments, contrainte 99,8% 65 MPa, max 155 MPa en [175.  20. 859.], déplacement 0.10 mm, conv 0
+pied [[124.0, -135.0, 27.0], [180.0, 16.0, 134.0]]
+   course                 14472 éléments, contrainte 99,8% 59 MPa, max 101 MPa en [155. -49.  63.], déplacement 0.39 mm, conv 0
+tibia [[105.0, -54.0, 112.0], [203.0, 67.0, 635.0]]
+   course                 48307 éléments, contrainte 99,8% 90 MPa, max 163 MPa en [131.  12. 183.], déplacement 0.58 mm, conv 0
+--- page, 200 s simulées, couloirs 1, 4 et 7
+Génération 5400 aucun 0 v 1.5 : 309.8 m en 200.0 s, tours 0 écart max 0.14 tombé 0 vol 0.22 calcul 5.9 s
+Génération 5400 aucun 0 v 2 : 399.4 m en 200.0 s, tours 0 écart max 0.13 tombé 0 vol 0.24 calcul 5.6 s
+Génération 5400 aucun 0 v 3 : 595.5 m en 200.0 s, tours 1 écart max 0.15 tombé 0 vol 0.32 calcul 5.6 s
+Génération 5400 aucun 0 v 3.6 : 713.4 m en 200.0 s, tours 1 écart max 0.28 tombé 0 vol 0.35 calcul 5.5 s
+Génération 5400 aucun 0 v 4.2 : 822.0 m en 200.0 s, tours 1 écart max 0.37 tombé 0 vol 0.42 calcul 5.2 s
+Génération 5400 aucun 0 v 4.2 : 821.9 m en 200.0 s, tours 2 écart max 0.39 tombé 0 vol 0.37 calcul 6.3 s
+Génération 5400 aucun 0 v 4.2 : 822.5 m en 200.0 s, tours 1 écart max 0.28 tombé 0 vol 0.42 calcul 5.4 s

@@ -4,6 +4,8 @@
 
 ![Marche (haut) et course (bas)](../images/asimov2-marche-course-apprises.png)
 
+**Suite : [piste d'athlétisme, obstacles et course à 4,1 m/s](athletisme/README.md).** Les résultats ci-dessous sont ceux de la première étape, sur sol plat.
+
 ## Résultats
 
 | | Ancienne marche calculée | Marche apprise (génération 1000) | Course apprise (génération 4100) |
