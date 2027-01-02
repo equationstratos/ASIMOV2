@@ -36,11 +36,20 @@ def relabel(P):
         if s=='avbras' and (n in('poignet','poignet_m','paume','dos_main','dos_main_s') or n[0]=='d' and n[1:2].isdigit() or n.startswith('pouce')): p['seg']='main'
         if s=='bras' and n in('coude_e','coude_i','coude_me','coude_mi','coude_ge','coude_gi'): p['seg']='avbras'
         if s=='cuisse' and n in('genou_e','genou_i','genou_me','genou_mi','genou_ge','genou_gi'): p['seg']='tibia'
-HOL={'genou_ar','coude_bloc','chape','dos_tibia','mollet_ar','arc','sacrum','pont_ar','crane_bas','machoire','talon','carter_bas','facade','moyeu_m','moyeu','cote','genou_arm','coque1','arete'}
+HOL={'chape_m','coudiere','garde_ar','genou_ar','coude_bloc','chape','dos_tibia','mollet_ar','arc','sacrum','pont_ar','crane_bas','machoire','talon','carter_bas','facade','moyeu_m','moyeu','cote','genou_arm','coque1','arete'}
 def loge(P,ext):
     """internes : rognés par les coques (perte signalée), puis logés dans le noir"""
-    G=[{'bassin'},{'hanche','pivot','cuisse'},{'tibia'},{'croix','pied'},{'torse'},{'epaule','delto','bras'},{'avbras','main'},{'cou','tete'},{'cuisse','tibia'},{'bras','avbras'},{'torse','cou'}]
-    N=ext
+    G=[{'bassin'},{'hanche','pivot','cuisse'},{'tibia','man_a','man_b','biel_a','biel_b'},{'croix','pied','biel_a','biel_b'},{'torse'},{'epaule','delto','bras'},{'avbras','main'},{'cou','tete'},{'cuisse','tibia'},{'bras','avbras'},{'torse','cou'}]
+    N=ext; ROND=('tourillon','roul','joue_genou','etrier','manivelle','bielle','croix','axe_')
+    for p in N:   # paliers, roulements et biellettes restent entiers : ce sont les coques qui cèdent
+        if not p['nom'].startswith(ROND): continue
+        for g in G:
+            if p['seg'] not in g: continue
+            for q in P:
+                if q['seg'] in g and q['cls']!='K' and q['m'] is not None and hit(bb(p['m']),bb(q['m'])) and (p['m']^q['m']).volume()>1:
+                    v0=q['m'].volume()
+                    for d in ((0,0,0),(.8,0,0),(-.8,0,0),(0,.8,0),(0,-.8,0),(0,0,.8),(0,0,-.8)): q['m']=q['m']-p['m'].translate(d); q['m'].num_tri()
+                    print('  cede',q['seg'],q['nom'],'pour',p['nom'],round(v0-q['m'].volume()))
     for g in G:
         for p in N:
             if p['seg'] not in g: continue
@@ -95,7 +104,7 @@ def degage(P):
         for z in L: p['m']=p['m']-z; p['m'].num_tri()
         if not p['m'].num_tri(): p['m']=None; print('dégagé en entier',p['seg'],p['nom'])
 def gros(m,g=.9):
-    m=m.hull(); return Manifold.batch_boolean([m.translate(d) for d in((g,0,0),(-g,0,0),(0,g,0),(0,-g,0),(0,0,g),(0,0,-g))],m3.OpType.Add).hull()
+    m=m.hull().simplify(.08); return Manifold.batch_boolean([m.translate(d) for d in((g,0,0),(-g,0,0),(0,g,0),(0,-g,0),(0,0,g),(0,0,-g))],m3.OpType.Add).hull().simplify(.08)
 def neuf(m):
     x=m.to_mesh64(); r=Manifold(m3.Mesh64(np.array(x.vert_properties)[:,:3],np.array(x.tri_verts).astype(np.uint64))); return r if r.num_tri() and r.status()==m3.Error.NoError else m
 def sauve(P,f):
@@ -107,14 +116,17 @@ def sauve(P,f):
 def lit(f): return [{**{k:p[k] for k in p if k not in('mv','mt')},'m':Manifold(m3.Mesh64(p['mv'],p['mt'].astype(np.uint64)))} for p in pickle.load(open(f,'rb'))]
 def jeux(P,pas=9):
     """creuse la mécanique noire là où passent les coques voisines, sur toute la course"""
+    JS=os.environ.get('JSET'); HAUT=('taille','cou','tang_c','epaule','roulis_e','rot_b','coude','poignet')
     for j,(a,b,o,ax,(lo_,hi)) in JT.items():
+        if JS and JS not in('haut','bas') and j not in JS.split(','): continue
+        if JS=='haut' and j not in HAUT or JS=='bas' and j in HAUT and j!='taille': continue
         t1=time.time(); lat=j not in CENTRE; ps_=5 if j in('rot_h','roulis_e','roulis_h') else 4 if j in('tang_c','rot_h','roulis_h','roulis_e') else 8 if j=='rot_b' else 5 if j in('poignet','coude','genou','cheville','roulis_c') else 10 if j=='epaule' else 3 if j=='cou' else pas; ang=sorted(set(np.linspace(lo_,hi,int((hi-lo_)/ps_)+2).round(2).tolist()+[0]))
         def creuse(cibles,outils,sg,g):
             def pr_(q,mq):
                 if q and q['cls'] in 'XA':
                     h_=mq.hull()
                     if mq.volume()>.93*h_.volume() or q['nom'] in('plaque',): return gros(mq,.7)
-                return mq.simplify(.05) if mq.num_tri()>1500 else mq
+                return mq.simplify(.1) if mq.num_tri()>250 else mq
             outils=[(q,pr_(q,mq)) for q,mq in outils]
             for p in cibles:
                 m=p['m']
@@ -149,9 +161,9 @@ def jeux(P,pas=9):
             print('perte',j,[(p['seg'],p['nom'],round(100*(1-(p['m'].volume() if p['m'] else 0)/v0[id(p)]),1)) for p in cib if p['m'] is None or p['m'].volume()<v0[id(p)]*.999])
         Q=lambda l:[(p,m) for p in l for m in ([p['m']] if not p['mir'] else [p['m']])]
         if j=='roulis_e':
-            perte([p for p in N_(['epaule']) if p['cls'] in 'SDG' and p['nom'].endswith('_h')],[(None,gros(m,.6)) if q['cls'] in 'X' else (None,m.translate((0,0,1.))) for q,m in [(q,tourne(m,AX['rot_b'][0],AX['rot_b'][1],x)) for q,m in Q(N_(['bras'],'coque','cale')) for x in(-90,-65,-40,-20,20,40,65,90)]+Q(N_(['bras'],'coque','m_rot')+N_(['delto'],'pad','fil_pad','m_rot','etrier','patte'))],1)
+            # coques fixes de l'épaule : recoupées proprement dans retouche7.py
             perte([p for p in N_(['bras','delto']) if p['cls'] in 'SDG'],[(None,gros(m,.6) if q['nom']!='barre' else m) for q,m in Q(N_(['epaule'],'m_','liaison','barre','tambour')+N_(['torse'],'tambour'))],-1)
-        if j=='rot_b': perte([p for p in N_(['delto','epaule']) if p['nom'][:4]=='pad_'],Q(N_(['bras'],'cale','coque')),1)
+        # rot_b : idem, retouche7.py
         if j=='coude':
             perte([p for p in N_(['avbras']) if p['cls'] in 'SDG'],[(q,m) for q,m in Q(N_(['bras'],'coque','cale','coudiere','coude_bloc','chape','fil_bras'))],-1,G6[:3])
         if j=='genou': perte([p for p in N_(['tibia']) if p['cls'] in 'SDG' and p['nom'][:5]!='genou'],Q(N_(['cuisse'],'coque','facade','pont','genou_ar','chape','m_genou','traverse')),-1,G6[:3])
@@ -184,6 +196,32 @@ def finitions(P):
     moins([p for p in P if p['seg']=='cuisse' and p['cls']=='K' and p['m'] is not None],[gros(q['m'],1.6) for q in g('hanche','m_roulis_a')],'rot_h',np.arange(-45,45.1,3),-1)
     o,a=AX['roulis_c']; kp=[p for p in P if p['seg']=='pied' and p['cls'] in 'KD' and p['m'] is not None]
     moins(kp,[cyl(o-a*28,o+a*28,8.2,ch=.01)]+[gros(q['m'],1) for q in g('croix','noyau')],'roulis_c',range(-9,10,2),-1)
+def bielles(P):
+    '''passage des biellettes et manivelles sur toute la course de cheville (parallélogramme)'''
+    o,ax,_=JT['cheville'][2:]; B=[q['m'] for q in P if q['seg'][:5]=='biel_']; M=[q['m'] for q in P if q['seg'][:4]=='man_']; c={n:[p for p in P if p['seg']==n and p['m'] is not None and p['cls'] in 'KDSG'] for n in('tibia','pied')}
+    V0={id(p):p['m'].volume() for l in c.values() for p in l}
+    k=A(ax)
+    for a in range(-20,21,4):
+        t=-math.radians(a); K_=np.array([[0,-k[2],k[1]],[k[2],0,-k[0]],[-k[1],k[0],0]]); R=np.eye(3)+math.sin(t)*K_+(1-math.cos(t))*K_@K_; v=A((0,30,0)); d=R@v-v
+        for dz in(-3.5,0,3.5):
+            for b in B:
+                for e in((0,0,0),(1,0,0),(-1,0,0),(0,1,0),(0,-1,0)):
+                    u=b.translate(tuple(d+A((0,0,dz))+A(e)))
+                    for p in c['tibia']:
+                        if hit(bb(p['m']),bb(u)): p['m']=p['m']-u; p['m'].num_tri()
+                    u=tourne(u,o,ax,-a)
+                    for p in c['pied']:
+                        if hit(bb(p['m']),bb(u)): p['m']=p['m']-u; p['m'].num_tri()
+    for a in range(-32,33,4):
+        for m,z in zip(M,(478,386)):
+            for e in((0,0,0),(1,0,0),(-1,0,0),(0,1,0)):
+                u=tourne(m,(0,12,z),ax,a).translate(e)
+                for p in c['tibia']:
+                    if hit(bb(p['m']),bb(u)): p['m']=p['m']-u; p['m'].num_tri()
+    for l in c.values():
+        for p in l:
+            p['m']=neuf(p['m'].simplify(.02)) if p['m'].num_tri() else None
+            if p['m'] is None or p['m'].volume()<.999*V0[id(p)]: print('bielles',p['seg'],p['nom'],round(100-100*(p['m'].volume() if p['m'] else 0)/V0[id(p)],1),'%')
 def course(P):
     """première rencontre de part et d'autre du repos, pièces visibles comprises"""
     R={}
@@ -209,23 +247,23 @@ def course(P):
             R[j][k]=x
     json.dump(R,open('lim.json','w')); print(R)
 def propre(p):
+    """chanfreins ; le maillage rendu est toujours fermé (imprimable), quitte à réduire le chanfrein"""
     ms=p['m'].simplify(.02)
     if not ms.num_tri(): ms=p['m']
-    pire=None
-    for k in (1,.7,.45,.25,0):
-        for q in (ms,p['m'],p['m'].simplify(.05),p['m'].simplify(.12)):
+    vr=ms.volume()
+    for k in ((1,.8,.6,.45,.3,.2) if p['bev'] else (0,)):
+        for q in (ms,p['m'],p['m'].simplify(.05),p['m'].simplify(.1)):
             try: v,t=bvl(q,p['bev']*k)
             except Exception: continue
             m=trimesh.Trimesh(v,t,process=False); m.merge_vertices(digits_vertex=4); m.update_faces(m.nondegenerate_faces(height=1e-6)); m.update_faces(m.unique_faces())
-            nb=(np.unique(m.edges_sorted,axis=0,return_counts=True)[1]!=2).sum()
-            if k and nb<=35 and .8<abs(m.volume)/ms.volume()<1.1 and (pire is None or nb<pire[0]): pire=(nb,k,np.array(m.vertices),np.array(m.faces))
-            if m.is_watertight and m.is_winding_consistent and .8<m.volume/ms.volume()<1.1:
-                if k<.45 and p['bev']: print('biseau',k,p['seg'],p['nom'],p['cls'])
-                if k>=.45 or not p['bev'] or pire is None: return np.array(m.vertices),np.array(m.faces)
-                break
-        if k==.25 and pire: break
-    if pire: print('~',pire[0],pire[1],p['seg'],p['nom']); return pire[2],pire[3]
-    me=ms.to_mesh(); print('BRUT',p['seg'],p['nom'],p['cls']); return np.array(me.vert_properties)[:,:3],np.array(me.tri_verts)
+            if not(m.is_watertight and m.is_winding_consistent and .85<m.volume/vr<1.03): continue
+            z=Manifold(m3.Mesh64(np.array(m.vertices).astype(float),np.array(m.faces).astype(np.uint64)))
+            if z.status()!=m3.Error.NoError: continue
+            if k<.45 and p['bev']: print('biseau',k,p['seg'],p['nom'],p['cls'])
+            return np.array(m.vertices),np.array(m.faces)
+    me=ms.to_mesh64(); 
+    if p['bev']: print('SANS CHANFREIN',p['seg'],p['nom'],p['cls'])
+    return np.array(me.vert_properties)[:,:3],np.array(me.tri_verts).astype(int)
 def morceaux(v,t):
     m=trimesh.Trimesh(v,t,process=False); c=m.split(only_watertight=False,repair=False)
     if len(c)<2: return v,t
@@ -241,6 +279,8 @@ def monde(P):
     return o
 if __name__=='__main__':
     t0=time.time()
+    if os.environ.get('JIN'):
+        lib.P[:]=lit(os.environ['JIN']); jeux(lib.P); sauve(lib.P,os.environ['JOUT']); sys.exit()
     if len(sys.argv)<3:
         for m in sys.argv[1].split(','): importlib.import_module(m)
     if len(sys.argv)<3:
@@ -264,17 +304,19 @@ if __name__=='__main__':
         for p in lib.P:
             if p['cls']=='K' and p['m'] is not None and p['seg'] in('delto','bras') and p['nom'] in('tete_ep','coeur'):
                 p['m']=p['m'].split_by_plane(tuple(d_),float(np.dot(o_,d_)+(46 if p['seg']=='delto' else 54)))[1 if p['seg']=='delto' else 0]; p['m'].num_tri()
-        vis=list(lib.P); n0=len(vis); internes(); loge(vis,lib.P[n0:]); print('logement',round(time.time()-t1,1),flush=True); (sys.exit() if os.environ.get('STOP') else 0); jeux(lib.P)
-        sauve(lib.P,'jeux.pkl')
+        vis=list(lib.P); n0=len(vis); internes(); loge(vis,lib.P[n0:]); print('logement',round(time.time()-t1,1),flush=True); (sauve(lib.P,'etape_s.pkl'),sys.exit()) if os.environ.get('STOP') else 0; jeux(lib.P)
+        sauve(lib.P,'jeux%s.pkl'%os.environ.get('JSET',''))
+        if os.environ.get('JSET'): sys.exit()
     if len(sys.argv)<4:
         lib.P[:]=lit('jeux.pkl')
         for p in lib.P:
             if p['m'] is not None:
                 c=[x for x in p['m'].decompose() if x.volume()>60]; p['m']=Manifold.compose(c) if c else None
-        finitions(lib.P)
+        finitions(lib.P); bielles(lib.P); lib.P[:]=[p for p in lib.P if p['m'] is not None]
         if os.environ.get('COURSE'): course(lib.P)
         print('course',round(time.time()-t0,1))
         sauve(lib.P,'etape.pkl')
-    lib.P[:]=lit('etape.pkl')
+    lib.P[:]=lit(os.environ.get('ET','etape.pkl'))
+    K_=os.environ.get('PART'); lib.P[:]=sorted(lib.P,key=lambda p:-p['m'].num_tri())[int(K_)::4] if K_ else lib.P
     o=monde(lib.P); print(len(lib.P),'pièces',sum(len(t) for _,_,t in o),'tri',round(time.time()-t0,1),'s')
-    pickle.dump([{k:p[k] for k in('seg','nom','cls','mir','v','t')} for p in lib.P if p['m'] is not None],open('m.pkl','wb')); pickle.dump(o,open('o.pkl','wb'))
+    pickle.dump([{k:p[k] for k in('seg','nom','cls','mir','v','t','id','vis') if k in p} for p in lib.P if p['m'] is not None],open('m%s.pkl'%('_'+K_ if K_ else ''),'wb')); pickle.dump(o,open('o%s.pkl'%('_'+K_ if K_ else ''),'wb'))

@@ -8,6 +8,8 @@ TREE=dict(bassin=None,torse=('bassin','taille'),cou=('torse','cou'),tete=('cou',
 for z in 'gd':
     for c,p,j in [('hanche','bassin','hanche'),('pivot','hanche','roulis_h'),('cuisse','pivot','rot_h'),('tibia','cuisse','genou'),('croix','tibia','cheville'),('pied','croix','roulis_c'),('epaule','torse','epaule'),('delto','epaule','roulis_e'),('bras','delto','rot_b'),('avbras','bras','coude'),('main','avbras','poignet')]:
         TREE[c+'_'+z]=((p if p in('bassin','torse') else p+'_'+z),j)
+for z in 'gd':
+    for n in 'ab': TREE[f'man_{n}_{z}']=('tibia_'+z,'man_'+n); TREE[f'biel_{n}_{z}']=(f'man_{n}_{z}','biel_'+n)
 ORD=list(TREE)
 def R4(o,k,a):
     k=np.array(k,float); k/=np.linalg.norm(k); K=np.array([[0,-k[2],k[1]],[k[2],0,-k[0]],[-k[1],k[0],0]]); R=np.eye(3)+math.sin(a)*K+(1-math.cos(a))*K@K; o=np.array(o,float)
@@ -18,7 +20,7 @@ def fk(q):
     for c in ORD:
         if TREE[c] is None: M[c]=np.eye(4); continue
         p,j=TREE[c]; o,k=AX[j]; o=np.array([o[0],-o[1],o[2]]); k=np.array([k[0],-k[1],k[2]]); z=c[-1] if c[-2:] in('_g','_d') else ''
-        a=math.radians(q.get(j+('_'+z if z else ''),0))
+        a=math.radians(q.get(('cheville' if j[:4] in('man_','biel') else j)+('_'+z if z else ''),0))*(-1 if j[:4]=='biel' else 1)
         if z=='d': o=o*[-1,1,1]; k=k*[-1,1,1]; a=-a
         M[c]=M[p]@R4(o,k,a)
     return M
@@ -31,7 +33,7 @@ class Corps:
             if p['mir']: L.append((L[0][0] if L[0][0][-2:]!='_g' else p['seg']+'_d',v*[-1,1,1],t[:,::-1]))
             for c,v,t in L:
                 b=fcl.BVHModel(); b.beginModel(len(v),len(t)); b.addSubModel(v,t); b.endModel()
-                s.P.append(dict(c=c,nom=p['nom'],cls=p['cls'],v=v,t=t,o=fcl.CollisionObject(b),lo=v.min(0),hi=v.max(0)))
+                s.P.append(dict(c=c,nom=p['id'] if __import__('os').environ.get('IDS') else p['nom'],cls=p['cls'],v=v,t=t,o=fcl.CollisionObject(b),lo=v.min(0),hi=v.max(0)))
         s.par={}
         for i,p in enumerate(s.P): s.par.setdefault(p['c'],[]).append(i)
         for p in s.P: p['man']=None

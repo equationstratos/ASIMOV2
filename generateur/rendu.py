@@ -9,7 +9,7 @@ def mats(pal):
         x=bpy.data.materials.new(k); x.use_nodes=True; p=x.node_tree.nodes['Principled BSDF']; p.inputs['Base Color'].default_value=(*c,1); p.inputs['Roughness'].default_value=r; p.inputs['Metallic'].default_value=met; p.inputs['Coat Weight'].default_value=coat; p.inputs['Coat Roughness'].default_value=.12
         if em: p.inputs['Emission Color'].default_value=(*c,1); p.inputs['Emission Strength'].default_value=em
         o[k]=x
-    q=PAL[pal]; mk('S',q['S'],.36,.25,.25); mk('D',(.022,.025,.033) if pal!='noir' else (.02,.02,.023),.34,.3,.2); mk('N',(.012,.013,.017),.3,.2,.4); mk('K',(.007,.0075,.009),.38,.3); mk('M',(.42,.42,.44),.25,.95); mk('V',(.003,.0035,.0045),.06,0,1); mk('G',q['G'],.4,0,0,1.5); mk('X',(.012,.013,.016),.35,.6); mk('A',(.03,.032,.037),.35,.8); mk('B',(.015,.017,.022),.5); return o
+    q=PAL[pal]; mk('S',q['S'],.36,.25,.25); mk('D',(.022,.025,.033) if pal!='noir' else (.02,.02,.023),.34,.3,.2); mk('N',(.012,.013,.017),.3,.2,.4); mk('K',(.007,.0075,.009),.38,.3); mk('M',(.42,.42,.44),.25,.95); mk('V',(.003,.0035,.0045),.06,0,1); mk('G',q['G'],.4,0,0,1.5); mk('X',(.012,.013,.016),.35,.6); mk('A',(.03,.032,.037),.35,.8); mk('B',(.015,.017,.022),.5); mk('W',(.05,.052,.058),.3,.9); return o
 def scene(objs,pal,vue,out,W,H,N):
     """objs: (cls, verts mm monde, tris)"""
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; mt=mats(pal)

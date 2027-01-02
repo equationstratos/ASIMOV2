@@ -2,7 +2,10 @@ partdown 3
 part "Structure, croix de cheville" {
   material "6061 aluminum"
   color "#33363d"
+  made by machine
   corps = import("croix_structure.stl")
   frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame axe = place(origin: [152.000 mm, -10.000 mm, 127.700 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame vers_cheville_roulis = place(origin: [152.000 mm, -10.000 mm, 116.000 mm], z: [0, -1, 0], x: [0, 0, 1])
 }

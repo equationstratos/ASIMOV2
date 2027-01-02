@@ -98,11 +98,12 @@ def ligne(poly,l):
     return [tuple(q) for q in g+d[::-1]]
 def rep(a,b):
     a,b=A(a),A(b); z=(b-a)/np.linalg.norm(b-a); x=np.cross(z,(0,0,1) if abs(z[2])<.9 else (0,1,0)); x/=np.linalg.norm(x); return a,x,np.cross(z,x),z,np.linalg.norm(b-a)
-def tour(a,b,prof,n=40):
+NR=lambda r:int(max(32,min(160,math.ceil(2*math.pi/(2*math.acos(1-min(.03/r,.5)))/8)*8)))   # flèche <= 0,03 mm
+def tour(a,b,prof,n=None):
     """solide de révolution d'axe a->b ; prof=[(distance le long, rayon)] en mm"""
-    o,x,y,z,L=rep(a,b); c=cs([(0,prof[0][0])]+[(r,h) for h,r in prof]+[(0,prof[-1][0])])
+    R=max(r for h,r in prof); n=max(n or 0,NR(R)); o,x,y,z,L=rep(a,b); c=cs([(0,prof[0][0])]+[(r,h) for h,r in prof]+[(0,prof[-1][0])])
     return c.revolve(n).transform(np.array([x,y,z,o]).T)
-def cyl(a,b,r,r2=None,n=28,ch=1):
+def cyl(a,b,r,r2=None,n=None,ch=1):
     L=np.linalg.norm(A(b)-A(a)); r2=r2 or r; return tour(a,b,[(0,r-ch),(ch,r),(L-ch,r2),(L,r2-ch)],n)
 def cable(pts,r,n=12):
     p=[A(q) for q in pts]; q=[]
@@ -128,14 +129,27 @@ CR={}
 def add(seg,nom,cls,m,bev=1.2,mir=False): 
     if m.volume()<1: raise ValueError(nom+' vide')
     P.append(dict(seg=seg,nom=nom,cls=cls,m=m,bev=bev,mir=mir))
+COURT=1.2   # les bords de trous de vis restent vifs
 def bvl(m,w,ang=14,seg=2):
-    me=m.to_mesh64() if hasattr(m,'to_mesh64') else m.to_mesh(); V=np.array(me.vert_properties)[:,:3]; T=np.array(me.tri_verts)
-    d=bpy.data.meshes.new('x'); d.from_pydata(V.tolist(),[],T.tolist()); bm=bmesh.new(); bm.from_mesh(d)
-    bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.004)
-    bmesh.ops.dissolve_limit(bm,angle_limit=math.radians(1.5),verts=bm.verts,edges=bm.edges)
-    if w:
-        es=[e for e in bm.edges if len(e.link_faces)==2 and e.calc_face_angle(0)>math.radians(ang) and e.is_convex]
-        bmesh.ops.bevel(bm,geom=es,offset=w,offset_type='OFFSET',segments=seg,profile=.5,affect='EDGES',clamp_overlap=True,miter_outer='SHARP')
-        bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.01)
-    bmesh.ops.triangulate(bm,faces=bm.faces,ngon_method='EAR_CLIP')
-    bm.to_mesh(d); v=np.array([x.co for x in d.vertices]); t=np.array([list(p.vertices) for p in d.polygons]); bm.free(); bpy.data.meshes.remove(d); return v,t
+    """chanfreins ; les arêtes qui ouvriraient le maillage sont écartées une à une"""
+    me=m.to_mesh64(); V=np.array(me.vert_properties)[:,:3]; T=np.array(me.tri_verts); mal=np.zeros((0,3)); ray=1.
+    for essai in range(7 if w else 1):
+        d=bpy.data.meshes.new('x'); d.from_pydata(V.tolist(),[],T.tolist()); bm=bmesh.new(); bm.from_mesh(d)
+        bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.004)
+        bmesh.ops.dissolve_limit(bm,angle_limit=math.radians(1.5),verts=bm.verts,edges=bm.edges)
+        if w:
+            es=[]
+            for e in bm.edges:
+                if len(e.link_faces)==2 and e.calc_face_angle(0)>math.radians(ang) and e.is_convex and e.calc_length()>COURT:
+                    if len(mal):
+                        a,b=np.array(e.verts[0].co),np.array(e.verts[1].co); u=b-a; t=np.clip(((mal-a)@u)/(u@u+1e-12),0,1); 
+                        if np.linalg.norm(mal-a-t[:,None]*u,axis=1).min()<w*1.2*ray: continue
+                    es.append(e)
+            bmesh.ops.bevel(bm,geom=es,offset=w,offset_type='OFFSET',segments=seg,profile=.5,affect='EDGES',clamp_overlap=True,miter_outer='SHARP')
+            bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.01)
+        bmesh.ops.triangulate(bm,faces=bm.faces,ngon_method='EAR_CLIP')
+        nv=[tuple((e.verts[0].co+e.verts[1].co)/2) for e in bm.edges if len(e.link_faces)!=2]
+        bm.to_mesh(d); v=np.array([x.co for x in d.vertices]); t=np.array([list(p.vertices) for p in d.polygons]); bm.free(); bpy.data.meshes.remove(d)
+        if not nv: break
+        mal=np.vstack([mal,np.array(nv)]); ray*=1.25
+    return v,t

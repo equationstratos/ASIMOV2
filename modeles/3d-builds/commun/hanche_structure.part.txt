@@ -2,6 +2,7 @@ partdown 3
 part "Structure, hanche" {
   material "6061 aluminum"
   color "#33363d"
+  made by machine
   corps = import("hanche_structure.stl")
   frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])

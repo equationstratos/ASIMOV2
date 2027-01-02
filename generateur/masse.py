@@ -12,7 +12,7 @@ def segs(f=__import__('os').environ.get('MP','m.pkl')):
         t=trimesh.Trimesh(p['v'],p['t'],process=False); V=abs(t.volume)*1e-9; m=mm(p)
         if m is None:
             # aluminium plein pour la structure ; coques PETG imprimées ; noyaux noirs creux
-            m=V*{'A':2700,'M':2700*.5,'S':1270*.85,'D':1270*.6,'G':1200,'V':1200,'N':1270*.85}.get(p['cls'],1270*.3)
+            m=V*{'W':7900,'A':2700,'M':2700*.5,'S':1270*.85,'D':1270*.6,'G':1200,'V':1200,'N':1270*.85}.get(p['cls'],1270*.3)
         m*=1.0; rho=m/V; t.density=rho
         for mir in ([0,1] if p['mir'] else [0]):
             c=p['seg']+('' if p['seg'] in('bassin','torse','cou','tete') else '_d' if mir else '_g')

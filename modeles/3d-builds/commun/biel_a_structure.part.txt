@@ -1,0 +1,10 @@
+partdown 3
+part "Structure, biellette longue" {
+  material "PETG"
+  color "#8b8e95"
+  made by print(walls: 3, infill: 15)
+  corps = import("biel_a_structure.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame axe = place(origin: [119.600 mm, -42.000 mm, 478.000 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

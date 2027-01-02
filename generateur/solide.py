@@ -18,11 +18,14 @@ if 'hanche' in q:
 if 'cuisse' in q:
     be=boite(105,192,-45,-5,640,666)
     cas('cuisse',struct('cuisse'),cyl_(2,(152,-18,0),30,776,790),{'marche':[(be,(0,0,Fm),(105*N,60*N,37*N),(152,-24,650))],'choc':[(be,(0,0,Fc),(200*N,120*N,100*N),(152,-24,650))]})
-if 'tibia' in q:
-    fo=boite(125,180,-40,20,110,145)
-    cas('tibia',struct('tibia',('berceau',)),lambda p:cyl_(0,(0,-24.3,604.8),24,100,200)(p),{'marche':[(fo,(0,0,Fm),(90*N,25*N,0),(152,-10,127.7))],'choc':[(fo,(0,0,Fc),(200*N,87*N,0),(152,-10,127.7))]})
+if 'tibia' in q:   # la cheville est un parallélogramme : poussée des biellettes reprise par les platines moteur, réaction sur les oreilles
+    fo=boite(125,180,-30,15,110,145); pa=boite(197,203,-45,20,445,515); pb=boite(122,128.5,-45,20,350,420)
+    def chg(F,T,dR): 
+        Fa,Fb=T/.03+dR,T/.03-dR
+        return [(fo,(0,0,F+Fa+Fb),(0,0,0),(152,-10,127.7)),(pa,(0,0,-Fa),(T*N,0,0),(127,-12,478)),(pb,(0,0,-Fb),(T*N,0,0),(198,-12,386))]
+    cas('tibia',struct('tibia',('berceau',)),lambda p:cyl_(0,(0,-24.3,604.8),24,180,200)(p)|(boite(100,125,-60,20,538,546)(p)),{'marche':chg(Fm,45,312),'choc':chg(Fc,100,1087),'haie':chg(65*g*6.9,100,1087)})
 if 'croix' in q:
-    cas('croix',struct('croix'),lambda p:(abs(p[:,0]-152)>15.5)&(p[:,2]>115),{'marche':[(lambda p:abs(p[:,1]+10)>17,(0,0,Fm),(90*N,0,0),(152,-10,116))],'choc':[(lambda p:abs(p[:,1]+10)>17,(0,0,Fc),(200*N,0,0),(152,-10,116))]})
+    cas('croix',struct('croix',('croix_c',)),cyl_(0,(0,-10,127.7),7.6,120,190),{'marche':[(cyl_(1,(152,0,116),6.6,-40,20),(0,0,Fm),(0,0,0),(152,-10,116))],'choc':[(cyl_(1,(152,0,116),6.6,-40,20),(0,0,Fc),(0,0,0),(152,-10,116))]})
 if 'pied' in q:
     av=boite(130,175,-140,-100,20,70)
     cas('pied',struct('pied'),lambda p:(cyl_(1,(152,0,116),9.6,-60,40)(p)),{'marche':[(av,(0,0,Fm*.75),(0,0,0),(152,-120,50))],'choc':[(av,(0,0,Fc*.5),(0,0,0),(152,-120,50))]})

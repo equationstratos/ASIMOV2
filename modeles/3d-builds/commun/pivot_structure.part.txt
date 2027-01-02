@@ -2,9 +2,8 @@ partdown 3
 part "Structure, pivot de hanche" {
   material "6061 aluminum"
   color "#33363d"
+  made by machine
   corps = import("pivot_structure.stl")
   frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
-  frame axe = place(origin: [152.000 mm, -18.000 mm, 930.000 mm], z: [0, -1, 0], x: [0, 0, 1])
-  frame vers_hanche_rotation = place(origin: [152.000 mm, -18.000 mm, 842.000 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -2,7 +2,7 @@
 import rend,lib,numpy as np,pickle,sys,col
 from lib import *; from interne import AX
 P=rend.lit('etape.pkl'); hit=rend.hit; bb=rend.bb
-D6=[(0,0,0),(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]; RG=dict(K=0,M=1,D=2,S=3,V=4,G=3.5,N=2,A=8,X=9,B=9)
+D6=[(0,0,0),(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]; RG=dict(K=0,M=1,D=2,S=3,V=4,G=3.5,N=2,A=8,X=9,B=9,W=9)
 MI=lambda m:m.mirror((1,0,0)); CENT=('bassin','torse','cou','tete'); idx={(p['seg'],p['nom']):p for p in P}
 def propre_(m,p):
     c=[x for x in m.decompose() if x.volume()>40]; p['m']=rend.neuf((Manifold.compose(c) if c else m).simplify(.01))
@@ -21,7 +21,7 @@ def joint(): return {c:col.TREE[c] for c in col.ORD if col.TREE[c]}
 def paires():
     C=col.Corps(); S={}
     for c,(pa,j) in joint().items():
-        if c[-2:]=='_d': continue
+        if c[-2:]=='_d' or j not in col.LIM: continue
         n=j+('_g' if c[-2:]=='_g' else ''); lo,hi=col.LIM[j]
         for a in np.unique(np.r_[np.arange(0,hi+.1,4),np.arange(0,lo-.1,-4),hi,lo]):
             for v,c1,n1,c2,n2 in C.choc({n:float(a)},[pa],[c],vmin=.05): S[(j,c1,n1,c2,n2)]=max(S.get((j,c1,n1,c2,n2),0),v)

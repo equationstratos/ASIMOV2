@@ -1,0 +1,9 @@
+partdown 3
+part "Roulements, pied" {
+  material "304 stainless"
+  color "#8b8e95"
+  bought
+  corps = import("pied_roulements.stl")
+  frame base = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame miroir = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

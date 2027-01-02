@@ -4,7 +4,7 @@ J=[f'{n}_{s}' for n in('hanche_tangage','hanche_roulis','hanche_rotation','genou
 def d(t,j,to,most='120 N·m',dur='1.2 s',**k): return dict({"t":f"{t} s","for":dur,"drive":j,"to":f"{to} deg","most":most},**k)
 def pose(t,b,first=True,**q):
     out=[]
-    for i,(j,v) in enumerate(q.items()): out.append(d(t,j,v,**({"button":b} if i==0 else {})))
+    for i,(j,v) in enumerate(q.items()): out.append(d(t,j,v,'1000 N·m' if j=='tete_tangage' else '120 N·m',**({"button":b} if i==0 else {})))
     return out
 neutral=dict(epaule_tangage_g=0,epaule_tangage_d=0,coude_g=0,coude_d=0,hanche_tangage_g=0,hanche_tangage_d=0,genou_g=0,genou_d=0,taille=0,cou_rotation=0,tete_tangage=0,poignet_d=0,poignet_g=0,epaule_roulis_d=0,bras_rotation_d=0,hanche_roulis_g=0)
 salut=dict(epaule_tangage_d=112,coude_d=38,cou_rotation=15,taille=8,poignet_d=60,epaule_roulis_d=-12,bras_rotation_d=25,tete_tangage=8)

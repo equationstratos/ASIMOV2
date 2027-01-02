@@ -1,0 +1,620 @@
+{
+ "title": "Try it",
+ "about": "Mouvements prévus, aux angles d'Asimov v1",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "garage",
+ "scaleProp": false,
+ "design": {
+  "fixed": true,
+  "finish": {
+   "tete_visiere_": "gloss",
+   "bassin_lumiere_g": "glow",
+   "bassin_lumiere_d": "glow",
+   "tibia_lumiere_g": "glow",
+   "tibia_lumiere_d": "glow",
+   "tete_lumiere_g": "glow",
+   "tete_lumiere_d": "glow",
+   "torse_lumiere_c_": "glow",
+   "hanche_lumiere_g": "glow",
+   "hanche_lumiere_d": "glow",
+   "torse_lumiere_g": "glow",
+   "torse_lumiere_d": "glow",
+   "bras_lumiere_g": "glow",
+   "bras_lumiere_d": "glow",
+   "avbras_lumiere_g": "glow",
+   "avbras_lumiere_d": "glow",
+   "delto_lumiere_g": "glow",
+   "delto_lumiere_d": "glow",
+   "cuisse_lumiere_g": "glow",
+   "cuisse_lumiere_d": "glow",
+   "pied_lumiere_g": "glow",
+   "pied_lumiere_d": "glow",
+   "tete_lumiere_c_": "glow"
+  }
+ },
+ "joints": {
+  "hanche_tangage_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "hanche_tangage_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "hanche_roulis_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "hanche_roulis_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "hanche_rotation_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "hanche_rotation_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "genou_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "genou_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "cheville_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "cheville_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "cheville_roulis_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "cheville_roulis_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "epaule_tangage_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "epaule_tangage_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "epaule_roulis_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "epaule_roulis_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "bras_rotation_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "bras_rotation_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "coude_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "coude_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "poignet_g": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "poignet_d": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "taille": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "cou_rotation": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  },
+  "tete_tangage": {
+   "friction": "25 N·m",
+   "sound": "motor"
+  }
+ },
+ "camera": {
+  "from": [
+   "28 deg",
+   "8 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "880 mm"
+  ],
+  "span": "3300 mm"
+ },
+ "scenes": [
+  {
+   "title": "Prendre la pose",
+   "duration": "9 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "steps": [
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "epaule_tangage_d",
+     "to": "112 deg",
+     "most": "120 N·m",
+     "button": "Saluer"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "coude_d",
+     "to": "38 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "cou_rotation",
+     "to": "15 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "taille",
+     "to": "8 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "poignet_d",
+     "to": "60 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "epaule_roulis_d",
+     "to": "-12 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "bras_rotation_d",
+     "to": "25 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "tete_tangage",
+     "to": "8 deg",
+     "most": "1000 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "hanche_tangage_g",
+     "to": "-40 deg",
+     "most": "120 N·m",
+     "button": "Lever la jambe"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "genou_g",
+     "to": "60 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "epaule_tangage_g",
+     "to": "28 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "coude_g",
+     "to": "-35 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "epaule_tangage_d",
+     "to": "35 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "coude_d",
+     "to": "35 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "cou_rotation",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "taille",
+     "to": "-8 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "poignet_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "epaule_roulis_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "bras_rotation_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "tete_tangage",
+     "to": "0 deg",
+     "most": "1000 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "hanche_roulis_g",
+     "to": "8 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "epaule_tangage_g",
+     "to": "0 deg",
+     "most": "120 N·m",
+     "button": "Remettre droit"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "epaule_tangage_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "coude_g",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "coude_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "hanche_tangage_g",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "hanche_tangage_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "genou_g",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "genou_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "taille",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "cou_rotation",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "tete_tangage",
+     "to": "0 deg",
+     "most": "1000 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "poignet_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "poignet_g",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "epaule_roulis_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "bras_rotation_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "hanche_roulis_g",
+     "to": "0 deg",
+     "most": "120 N·m"
+    }
+   ]
+  },
+  {
+   "title": "Grands angles",
+   "duration": "12 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "steps": [
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "epaule_roulis_g",
+     "to": "70 deg",
+     "most": "120 N·m",
+     "button": "Lever le genou à 85°"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "epaule_roulis_d",
+     "to": "-70 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "coude_g",
+     "to": "30 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "coude_d",
+     "to": "-30 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "hanche_tangage_g",
+     "to": "-85 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "genou_g",
+     "to": "84 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "cou_rotation",
+     "to": "60 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "1 s",
+     "for": "1.2 s",
+     "drive": "taille",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "hanche_tangage_g",
+     "to": "0 deg",
+     "most": "120 N·m",
+     "button": "Écarter les jambes"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "genou_g",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "hanche_roulis_g",
+     "to": "42 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "hanche_roulis_d",
+     "to": "-42 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "drive": "cou_rotation",
+     "to": "-60 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "hanche_roulis_g",
+     "to": "0 deg",
+     "most": "120 N·m",
+     "button": "Tourner le buste"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "hanche_roulis_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "taille",
+     "to": "75 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "cou_rotation",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "epaule_tangage_g",
+     "to": "-150 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "epaule_tangage_d",
+     "to": "150 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "epaule_roulis_g",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.2 s",
+     "drive": "epaule_roulis_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.2 s",
+     "drive": "taille",
+     "to": "0 deg",
+     "most": "120 N·m",
+     "button": "Remettre droit"
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.2 s",
+     "drive": "epaule_tangage_g",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.2 s",
+     "drive": "epaule_tangage_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.2 s",
+     "drive": "coude_g",
+     "to": "0 deg",
+     "most": "120 N·m"
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.2 s",
+     "drive": "coude_d",
+     "to": "0 deg",
+     "most": "120 N·m"
+    }
+   ]
+  }
+ ]
+}

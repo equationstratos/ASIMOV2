@@ -1,0 +1,287 @@
+piece,type,matiere,quantite,x_mm,y_mm,z_mm,volume_cm3,surplomb_cm2,appui_cm2,vis,fermee,tient_sur_256
+avbras_coque0,coque,PETG,2,161,161,238,211.9,12,3,3,oui,oui
+avbras_coude_e,habillage noir,PETG,2,57,57,62,29.3,8,1,2,oui,oui
+avbras_coude_ge,lumiere,PETG translucide,2,23,23,2,0.1,0,1,0,oui,oui
+avbras_coude_gi,lumiere,PETG translucide,2,23,23,2,0.1,0,1,0,oui,oui
+avbras_coude_i,habillage noir,PETG,2,53,55,62,17.1,6,0,2,oui,oui
+avbras_coude_me,bague,PETG argent,2,50,50,3,2.4,0,8,0,oui,oui
+avbras_coude_mi,bague,PETG argent,2,50,50,3,2.4,0,8,0,oui,oui
+avbras_fil_avbras,lumiere,PETG translucide,2,25,23,7,2.3,0,3,0,oui,oui
+avbras_garde,carter,PETG,2,22,21,3,0.3,0,2,0,oui,oui
+avbras_incr,carter,PETG,2,106,109,23,13.1,3,4,0,oui,oui
+avbras_incr_2,carter,PETG,2,81,80,22,8.0,0,4,0,oui,oui
+avbras_losange,carter,PETG,2,89,88,8,7.9,0,16,0,oui,oui
+bassin_boucle,coque,PETG,1,104,101,140,80.2,3,2,5,oui,oui
+bassin_boucle_ar,coque,PETG,2,95,98,39,21.2,4,6,4,oui,oui
+bassin_boucle_bas,carter,PETG,1,61,78,54,117.0,2,20,3,oui,oui
+bassin_boucle_centre,carter,PETG,1,96,75,43,185.9,4,46,2,oui,oui
+bassin_bras_h,habillage noir,PETG,2,78,77,103,98.7,8,10,3,oui,oui
+bassin_cable_h2,habillage noir,PETG,2,41,41,45,3.9,2,1,2,oui,oui
+bassin_coeur_ar,habillage noir,PETG,1,156,105,225,309.6,104,67,7,oui,oui
+bassin_coeur_av,habillage noir,PETG,1,214,214,105,377.6,97,88,9,oui,oui
+bassin_crete,coque,PETG,2,186,187,84,104.3,32,3,4,oui,oui
+bassin_dh_a,habillage noir,PETG,2,59,58,20,25.1,5,14,2,oui,oui
+bassin_dh_b,habillage noir,PETG,2,38,39,20,12.9,4,8,3,oui,oui
+bassin_dh_c,habillage noir,PETG,2,44,44,20,23.7,8,7,2,oui,oui
+bassin_dh_d,habillage noir,PETG,2,48,48,20,14.6,6,8,2,oui,oui
+bassin_dh_gb,lumiere,PETG translucide,2,15,15,2,0.1,0,0,0,oui,oui
+bassin_dh_ma,bague,PETG argent,2,35,35,3,1.2,0,4,0,oui,oui
+bassin_dh_mb,bague,PETG argent,2,26,26,3,0.6,0,2,0,oui,oui
+bassin_dh_mc,bague,PETG argent,2,35,35,3,1.2,0,4,2,oui,oui
+bassin_dh_md,bague,PETG argent,2,26,26,3,0.6,0,2,0,oui,oui
+bassin_lombaire_b,carter,PETG,1,94,87,50,271.1,4,60,2,oui,oui
+bassin_sacrum,carter,PETG,1,130,129,52,327.4,12,59,2,oui,oui
+bassin_tambour_h_ar,habillage noir,PETG,2,106,107,60,61.5,26,7,1,oui,oui
+bassin_tambour_h_av,habillage noir,PETG,2,94,94,108,61.5,18,2,0,oui,oui
+bassin_tambour_hm,bague,PETG argent,2,123,123,6,5.2,0,6,0,oui,oui
+bassin_ventre,carter,PETG,2,100,98,27,21.2,10,18,4,oui,oui
+bras_cale0,carter,PETG,2,26,26,6,0.7,0,1,0,oui,oui
+bras_cale1,carter,PETG,2,25,25,6,0.6,0,1,0,oui,oui
+bras_chape_ar_e_b,carter,PETG,2,28,19,10,3.5,1,4,2,oui,oui
+bras_chape_ar_e_h,carter,PETG,2,26,16,14,2.5,0,3,1,oui,oui
+bras_chape_ar_e_h2,carter,PETG,2,22,15,8,1.4,0,2,2,oui,oui
+bras_chape_ar_i,carter,PETG,2,29,30,60,8.9,1,2,3,oui,oui
+bras_chape_av_e_b,carter,PETG,2,23,25,14,3.4,0,3,0,oui,oui
+bras_chape_av_e_h,carter,PETG,2,17,18,12,2.5,0,3,1,oui,oui
+bras_chape_av_e_h2,carter,PETG,2,20,19,13,0.9,0,1,1,oui,oui
+bras_chape_av_i,carter,PETG,2,36,25,19,3.2,0,5,1,oui,oui
+bras_chape_av_i2,carter,PETG,2,27,27,16,2.2,0,2,2,oui,oui
+bras_chape_m,bague,PETG argent,2,31,32,11,2.3,1,4,0,oui,oui
+bras_chape_m_2,bague,PETG argent,2,25,25,16,1.8,0,1,0,oui,oui
+bras_coeur_ar,habillage noir,PETG,2,74,75,140,75.1,9,5,4,oui,oui
+bras_coeur_av,habillage noir,PETG,2,75,75,140,78.4,8,6,6,oui,oui
+bras_coque0,coque,PETG,2,110,110,125,85.4,5,6,3,oui,oui
+bras_coque1,coque,PETG,2,91,93,149,74.7,5,3,4,oui,oui
+bras_coude_axe_ar,habillage noir,PETG,2,50,50,60,2.2,1,5,0,oui,oui
+bras_coude_axe_av,habillage noir,PETG,2,49,49,60,2.4,1,5,0,oui,oui
+bras_coude_bloc,carter,PETG,2,36,38,45,19.1,3,7,2,oui,oui
+bras_coude_bloc_2,carter,PETG,2,31,36,24,6.5,1,10,0,oui,oui
+bras_fil_bras,lumiere,PETG translucide,2,13,20,5,0.7,0,1,0,oui,oui
+cou_cable_cou,habillage noir,PETG,2,33,34,115,7.2,0,1,0,oui,oui
+cou_cable_cou2,habillage noir,PETG,2,60,63,9,1.5,2,1,1,oui,oui
+cou_cou,habillage noir,PETG,1,92,91,116,414.7,27,52,4,oui,oui
+cou_cou_plaque,carter,PETG,2,66,64,42,14.7,2,0,3,oui,oui
+cou_cou_plaque_ar,carter,PETG,2,91,89,25,19.7,1,13,4,oui,oui
+cou_gorge,carter,PETG,1,76,77,29,34.7,1,19,3,oui,oui
+cou_tige0,bague,PETG argent,2,31,32,9,2.1,1,0,0,oui,oui
+cou_verin0,habillage noir,PETG,2,24,24,89,20.4,2,2,2,oui,oui
+cou_verin1,habillage noir,PETG,2,65,67,25,14.4,3,1,1,oui,oui
+cuisse_coeur,habillage noir,PETG,2,165,163,193,250.1,14,0,6,oui,oui
+cuisse_coque0,coque,PETG,2,164,158,234,186.4,4,0,4,oui,oui
+cuisse_coque0_2,coque,PETG,2,178,182,206,143.3,4,0,4,oui,oui
+cuisse_coque0_3,coque,PETG,2,90,90,81,29.5,3,5,3,oui,oui
+cuisse_facade,carter,PETG,2,84,85,166,86.4,2,7,4,oui,oui
+cuisse_fil_cuisse,lumiere,PETG translucide,2,30,30,6,1.9,0,4,0,oui,oui
+cuisse_genou_axe_ar,habillage noir,PETG,2,70,83,77,23.6,11,1,0,oui,oui
+cuisse_genou_axe_av,habillage noir,PETG,2,85,82,79,35.1,14,2,0,oui,oui
+cuisse_pont,carter,PETG,2,46,53,32,26.6,4,9,2,oui,oui
+cuisse_verin146,habillage noir,PETG,2,46,47,12,1.9,1,0,2,oui,oui
+cuisse_verin146_2,habillage noir,PETG,2,46,44,8,1.4,1,1,3,oui,oui
+cuisse_verin226,habillage noir,PETG,2,33,32,12,2.0,1,0,1,oui,oui
+cuisse_verin226_2,habillage noir,PETG,2,32,32,5,0.5,0,1,1,oui,oui
+delto_ep_ar,habillage noir,PETG,2,30,29,22,6.3,0,1,1,oui,oui
+delto_ep_ar_2,habillage noir,PETG,2,24,24,18,2.2,1,3,1,oui,oui
+delto_ep_arm,bague,PETG argent,2,30,30,3,0.9,0,3,0,oui,oui
+delto_ep_av,habillage noir,PETG,2,22,38,38,14.8,5,1,2,oui,oui
+delto_ep_avm,bague,PETG argent,2,30,30,3,0.9,0,3,2,oui,oui
+delto_ep_axe,habillage noir,PETG,2,17,17,18,0.8,0,0,1,oui,oui
+delto_fil_pad,lumiere,PETG translucide,2,43,43,7,1.1,0,2,0,oui,oui
+delto_pad_ar,coque,PETG,2,57,55,46,6.3,4,3,2,oui,oui
+delto_pad_av,coque,PETG,2,57,58,30,1.1,3,3,0,oui,oui
+delto_pad_bande,carter,PETG,2,86,89,85,36.6,3,5,0,oui,oui
+delto_pad_petale,coque,PETG,2,61,62,50,20.2,0,3,0,oui,oui
+epaule_moyeu,habillage noir,PETG,2,80,81,26,29.0,5,6,3,oui,oui
+epaule_moyeu_2,habillage noir,PETG,2,46,46,14,2.0,0,5,0,oui,oui
+epaule_pad_ar_h,coque,PETG,2,102,104,76,24.8,9,7,0,oui,oui
+epaule_pad_av_h,coque,PETG,2,83,87,48,18.1,5,3,2,oui,oui
+epaule_pad_bande_h,carter,PETG,2,43,44,7,3.6,3,7,0,oui,oui
+epaule_pad_bande_h_2,carter,PETG,2,32,32,6,0.8,1,2,0,oui,oui
+epaule_pad_petale_h,coque,PETG,2,39,39,40,7.2,0,2,0,oui,oui
+hanche_arc,carter,PETG,2,145,145,29,92.0,12,27,4,oui,oui
+hanche_arc_2,carter,PETG,2,50,51,29,7.9,3,3,2,oui,oui
+hanche_boulon_l,bague,PETG argent,2,18,18,15,3.4,0,2,0,oui,oui
+hanche_coeur,habillage noir,PETG,2,132,133,120,103.7,10,6,5,oui,oui
+hanche_coque0_ar,coque,PETG,2,119,121,167,64.8,4,2,4,oui,oui
+hanche_coque0_av,coque,PETG,2,116,113,178,79.3,3,1,4,oui,oui
+hanche_fil_cuisse,lumiere,PETG translucide,2,37,36,11,2.0,0,3,0,oui,oui
+hanche_fil_hanche,lumiere,PETG translucide,2,23,23,20,1.2,0,1,0,oui,oui
+hanche_fil_losange,lumiere,PETG translucide,2,33,34,3,0.6,0,1,0,oui,oui
+hanche_losange,carter,PETG,2,72,70,123,51.6,2,3,5,oui,oui
+hanche_moyeu,habillage noir,PETG,2,82,81,116,88.0,19,2,2,oui,oui
+hanche_moyeu_2,habillage noir,PETG,2,37,36,22,2.0,0,0,0,oui,oui
+hanche_moyeu_m,bague,PETG argent,2,85,84,3,2.5,0,6,1,oui,oui
+hanche_moyeu_m_2,bague,PETG argent,2,32,33,3,0.3,0,2,1,oui,oui
+main_d0_art0,habillage noir,PETG,2,17,13,12,1.1,0,2,0,oui,oui
+main_d0_art1,habillage noir,PETG,2,12,12,15,1.1,0,1,0,oui,oui
+main_d0_art2,habillage noir,PETG,2,11,11,14,0.6,0,0,0,oui,oui
+main_d0_ax0,bague,PETG argent,2,17,17,7,0.7,0,0,0,oui,oui
+main_d0_ax1,bague,PETG argent,2,15,15,6,0.4,0,0,0,oui,oui
+main_d0_ax2,bague,PETG argent,2,14,14,6,0.4,0,0,0,oui,oui
+main_d0_ph0,carter,PETG,2,17,28,24,6.0,1,1,2,oui,oui
+main_d0_ph1,carter,PETG,2,15,15,17,3.0,0,1,0,oui,oui
+main_d0_ph2,carter,PETG,2,13,14,18,2.1,0,1,0,oui,oui
+main_d1_art0,habillage noir,PETG,2,16,16,17,1.4,1,1,1,oui,oui
+main_d1_art1,habillage noir,PETG,2,12,12,15,1.0,0,1,0,oui,oui
+main_d1_art2,habillage noir,PETG,2,11,11,14,0.7,0,0,0,oui,oui
+main_d1_ax0,bague,PETG argent,2,17,17,7,0.7,0,0,1,oui,oui
+main_d1_ax1,bague,PETG argent,2,16,16,6,0.5,0,0,0,oui,oui
+main_d1_ax2,bague,PETG argent,2,14,14,6,0.4,0,0,0,oui,oui
+main_d1_ph0,carter,PETG,2,17,32,24,6.6,1,2,3,oui,oui
+main_d1_ph1,carter,PETG,2,15,15,20,3.6,0,1,0,oui,oui
+main_d1_ph2,carter,PETG,2,20,14,31,2.9,1,1,1,oui,oui
+main_d2_art0,habillage noir,PETG,2,13,13,17,1.5,0,1,1,oui,oui
+main_d2_art1,habillage noir,PETG,2,17,13,11,0.8,0,1,0,oui,oui
+main_d2_art2,habillage noir,PETG,2,14,11,10,0.7,0,1,0,oui,oui
+main_d2_ax0,bague,PETG argent,2,17,17,7,0.5,0,0,1,oui,oui
+main_d2_ax1,bague,PETG argent,2,16,16,6,0.5,0,0,0,oui,oui
+main_d2_ax2,bague,PETG argent,2,14,14,6,0.4,0,0,0,oui,oui
+main_d2_ph0,carter,PETG,2,32,23,21,5.9,2,2,4,oui,oui
+main_d2_ph1,carter,PETG,2,15,15,18,3.2,0,1,0,oui,oui
+main_d2_ph2,carter,PETG,2,13,14,18,2.1,0,1,0,oui,oui
+main_d3_art0,habillage noir,PETG,2,12,12,15,0.8,0,0,0,oui,oui
+main_d3_art1,habillage noir,PETG,2,11,11,14,0.7,0,0,0,oui,oui
+main_d3_art2,habillage noir,PETG,2,13,10,9,0.5,0,1,0,oui,oui
+main_d3_ax0,bague,PETG argent,2,16,16,6,0.5,0,0,0,oui,oui
+main_d3_ax1,bague,PETG argent,2,14,14,6,0.3,0,0,0,oui,oui
+main_d3_ax2,bague,PETG argent,2,13,13,5,0.3,0,0,0,oui,oui
+main_d3_ph0,carter,PETG,2,21,16,23,4.1,1,2,2,oui,oui
+main_d3_ph1,carter,PETG,2,13,14,14,2.0,0,1,0,oui,oui
+main_d3_ph2,carter,PETG,2,12,12,16,1.6,0,1,0,oui,oui
+main_dos_main,carter,PETG,2,63,60,9,18.2,1,28,5,oui,oui
+main_dos_main_s,coque,PETG,2,45,44,6,3.7,0,7,2,oui,oui
+main_paume,habillage noir,PETG,2,81,77,24,101.9,11,36,3,oui,oui
+main_poignet,habillage noir,PETG,2,41,42,32,25.2,6,9,1,oui,oui
+main_poignet_m,bague,PETG argent,2,43,43,4,0.2,0,1,0,oui,oui
+main_pouce_art0,habillage noir,PETG,2,14,14,18,1.2,0,1,0,oui,oui
+main_pouce_art1,habillage noir,PETG,2,13,12,16,1.1,0,1,0,oui,oui
+main_pouce_art2,habillage noir,PETG,2,11,11,14,0.8,0,0,0,oui,oui
+main_pouce_ax0,bague,PETG argent,2,16,17,8,0.6,0,0,0,oui,oui
+main_pouce_ax1,bague,PETG argent,2,10,10,7,0.2,0,0,0,oui,oui
+main_pouce_ax2,bague,PETG argent,2,9,9,6,0.1,0,0,0,oui,oui
+main_pouce_ph0,carter,PETG,2,23,23,20,4.4,0,2,0,oui,oui
+main_pouce_ph1,carter,PETG,2,19,19,14,2.5,0,1,0,oui,oui
+main_pouce_ph2,carter,PETG,2,16,16,15,1.8,0,1,0,oui,oui
+pied_bord,carter,PETG,2,86,87,129,117.5,2,9,6,oui,oui
+pied_coeur_2,habillage noir,PETG,2,38,63,14,8.8,1,8,2,oui,oui
+pied_coeur_3,habillage noir,PETG,2,43,43,11,5.6,0,5,0,oui,oui
+pied_coeur_av_e,habillage noir,PETG,2,92,92,43,54.0,7,29,4,oui,oui
+pied_coeur_av_i,habillage noir,PETG,2,93,93,43,55.4,7,29,3,oui,oui
+pied_cou_pied,carter,PETG,2,108,111,33,80.0,2,30,6,oui,oui
+pied_dessus,coque,PETG,2,89,89,156,77.0,3,4,5,oui,oui
+pied_ecaille0,carter,PETG,2,21,23,3,1.1,0,4,1,oui,oui
+pied_ecaille1,habillage noir,PETG,2,21,24,2,0.9,0,4,0,oui,oui
+pied_ecaille2,carter,PETG,2,22,24,2,0.6,0,5,0,oui,oui
+pied_etrier_2,habillage noir,PETG,2,36,19,12,3.8,0,6,1,oui,oui
+pied_etrier_ar_e,habillage noir,PETG,2,40,40,60,15.1,2,5,1,oui,oui
+pied_etrier_ar_i,habillage noir,PETG,2,34,36,60,15.2,2,5,1,oui,oui
+pied_etrier_av_e,habillage noir,PETG,2,52,53,22,10.1,3,7,2,oui,oui
+pied_etrier_av_i,habillage noir,PETG,2,53,52,23,10.1,3,7,2,oui,oui
+pied_fil_pied,lumiere,PETG translucide,2,14,14,4,0.4,0,1,0,oui,oui
+pied_fil_pied_2,lumiere,PETG translucide,2,14,14,4,0.4,0,1,0,oui,oui
+pied_fil_talon,lumiere,PETG translucide,2,29,29,5,1.0,0,2,0,oui,oui
+pied_fil_talon_2,lumiere,PETG translucide,2,29,29,5,1.0,0,2,0,oui,oui
+pied_garde_lat,carter,PETG,2,64,62,8,6.0,1,12,0,oui,oui
+pied_garde_lat_2,carter,PETG,2,62,64,8,5.9,1,12,1,oui,oui
+pied_semelle,habillage noir,PETG,2,238,238,30,478.8,100,177,7,oui,oui
+pied_talon,carter,PETG,2,76,68,102,192.1,12,22,3,oui,oui
+pied_talon_s,carter,PETG,2,60,61,49,21.4,1,8,2,oui,oui
+pivot_selle,habillage noir,PETG,2,62,71,25,73.2,6,29,2,oui,oui
+tete_camera,bague,PETG argent,2,10,10,11,0.7,0,0,1,oui,oui
+tete_capteur,lumiere,PETG translucide,1,5,7,5,0.1,0,0,0,oui,oui
+tete_coeur_ar,habillage noir,PETG,1,115,139,94,168.1,51,35,7,oui,oui
+tete_coeur_av,habillage noir,PETG,1,154,154,97,155.1,37,17,8,oui,oui
+tete_crane_bas,carter,PETG,1,97,97,35,90.1,1,37,3,oui,oui
+tete_crane_haut,carter,PETG,1,101,103,44,154.9,21,33,2,oui,oui
+tete_dome,habillage noir,PETG,1,155,152,139,104.1,44,10,7,oui,oui
+tete_fil_tete,lumiere,PETG translucide,2,116,121,16,7.8,5,9,0,oui,oui
+tete_joue,coque,PETG,2,116,115,163,42.3,9,0,4,oui,oui
+tete_machoire_ar,carter,PETG,2,54,56,34,17.7,1,5,2,oui,oui
+tete_machoire_av,carter,PETG,2,47,47,34,9.9,1,5,2,oui,oui
+tete_menton,coque,PETG,1,82,79,73,24.2,2,9,3,oui,oui
+tete_nuque,coque,PETG,1,143,141,106,49.1,17,14,4,oui,oui
+tete_oreille,habillage noir,PETG,2,48,48,50,29.1,8,1,2,oui,oui
+tete_oreille_g,lumiere,PETG translucide,2,19,19,2,0.1,0,0,0,oui,oui
+tete_oreille_m,bague,PETG argent,2,40,40,3,1.6,0,6,0,oui,oui
+tete_tempe,coque,PETG,2,49,50,33,6.4,0,9,2,oui,oui
+tete_visiere,visiere,PETG fumé,1,140,119,104,71.6,0,41,0,oui,oui
+tibia_arete_2,carter,PETG,2,30,30,5,1.9,1,4,0,oui,oui
+tibia_arete_a,carter,PETG,2,75,75,160,33.5,4,2,3,oui,oui
+tibia_arete_b,carter,PETG,2,43,43,160,27.2,3,2,4,oui,oui
+tibia_chev_e,habillage noir,PETG,2,52,52,54,44.2,9,1,2,oui,oui
+tibia_chev_ge,lumiere,PETG translucide,2,20,20,2,0.1,0,1,0,oui,oui
+tibia_chev_gi,lumiere,PETG translucide,2,20,20,2,0.1,0,1,0,oui,oui
+tibia_chev_i,habillage noir,PETG,2,52,52,54,44.5,9,1,1,oui,oui
+tibia_chev_me,bague,PETG argent,2,43,43,3,1.8,0,6,0,oui,oui
+tibia_chev_mi,bague,PETG argent,2,43,43,3,1.8,0,6,0,oui,oui
+tibia_coeur_a_ar2,habillage noir,PETG,2,99,102,56,28.7,3,6,3,oui,oui
+tibia_coeur_b,habillage noir,PETG,2,114,100,232,132.4,8,3,7,oui,oui
+tibia_coque0_a,coque,PETG,2,80,83,2,1.3,0,5,0,oui,oui
+tibia_coque0_a2,coque,PETG,2,169,160,181,190.1,7,2,4,oui,oui
+tibia_coque0_a2_2,coque,PETG,2,41,42,163,29.0,5,1,2,oui,oui
+tibia_coque0_b,coque,PETG,2,130,131,201,123.3,5,8,5,oui,oui
+tibia_coque0_b_2,coque,PETG,2,90,92,199,54.1,7,2,4,oui,oui
+tibia_cote,carter,PETG,2,116,111,59,20.8,6,2,4,oui,oui
+tibia_cote_2,carter,PETG,2,116,114,19,19.8,5,26,4,oui,oui
+tibia_fenetre,habillage noir,PETG,2,109,105,73,20.1,9,2,2,oui,oui
+tibia_fenetre_2,habillage noir,PETG,2,102,105,73,18.7,8,2,4,oui,oui
+tibia_fil_cote,lumiere,PETG translucide,2,70,71,4,1.8,2,5,2,oui,oui
+tibia_fil_tibia,lumiere,PETG translucide,2,76,77,7,2.9,0,3,0,oui,oui
+tibia_fil_tibia_2,lumiere,PETG translucide,2,68,69,6,2.2,0,4,0,oui,oui
+tibia_garde_ar,carter,PETG,2,60,59,47,14.6,2,4,2,oui,oui
+tibia_genou_e,habillage noir,PETG,2,88,85,100,135.7,18,2,3,oui,oui
+tibia_genou_ge,lumiere,PETG translucide,2,37,37,2,0.3,0,2,0,oui,oui
+tibia_genou_gi,lumiere,PETG translucide,2,37,37,2,0.3,0,2,0,oui,oui
+tibia_genou_i,habillage noir,PETG,2,84,84,100,130.7,18,2,3,oui,oui
+tibia_genou_me,bague,PETG argent,2,80,80,3,6.3,0,22,0,oui,oui
+tibia_genou_me_2,bague,PETG argent,2,103,103,6,2.8,0,2,0,oui,oui
+tibia_genou_mi,bague,PETG argent,2,80,80,3,6.3,0,22,0,oui,oui
+tibia_genou_mi_2,bague,PETG argent,2,103,103,6,2.8,0,3,0,oui,oui
+tibia_mollet_ar,carter,PETG,2,112,114,31,62.3,1,19,2,oui,oui
+tibia_panneau_ar,carter,PETG,2,102,98,71,36.6,4,7,3,oui,oui
+tibia_rotule,coque,PETG,2,132,135,68,79.0,20,29,4,oui,oui
+tibia_rotule_int,habillage noir,PETG,2,32,31,8,4.3,0,8,0,oui,oui
+tibia_rotule_int_2,habillage noir,PETG,2,32,32,18,1.5,0,0,3,oui,oui
+tibia_rotule_int_3,habillage noir,PETG,2,19,18,3,0.4,0,2,1,oui,oui
+torse_aileron,carter,PETG,2,84,84,32,13.8,12,11,4,oui,oui
+torse_ailette0,habillage noir,PETG,2,67,66,31,8.5,5,2,2,oui,oui
+torse_ailette1,habillage noir,PETG,2,51,53,85,10.9,5,2,3,oui,oui
+torse_ailette2,habillage noir,PETG,2,81,79,12,12.2,1,22,4,oui,oui
+torse_ailette3,habillage noir,PETG,2,76,76,16,8.6,5,14,5,oui,oui
+torse_cable_t,habillage noir,PETG,2,72,69,10,6.0,3,1,0,oui,oui
+torse_cable_t2,habillage noir,PETG,2,19,19,77,4.1,0,1,0,oui,oui
+torse_carter_bas,carter,PETG,2,75,75,93,114.8,2,0,3,oui,oui
+torse_coeur_a_a,habillage noir,PETG,1,247,246,145,229.8,25,21,8,oui,oui
+torse_coeur_a_b,habillage noir,PETG,1,239,241,145,238.1,15,15,10,oui,oui
+torse_coeur_b_a,habillage noir,PETG,1,246,247,145,229.2,19,21,4,oui,oui
+torse_coeur_b_b,habillage noir,PETG,1,241,240,145,240.7,13,21,4,oui,oui
+torse_col,carter,PETG,1,191,191,180,561.6,25,56,4,oui,oui
+torse_colonne,carter,PETG,1,62,70,55,125.2,8,27,2,oui,oui
+torse_cote,coque,PETG,2,79,80,94,39.6,2,2,3,oui,oui
+torse_cote_dos,coque,PETG,2,97,94,23,37.8,23,37,4,oui,oui
+torse_dos,coque,PETG,1,190,190,222,198.4,6,0,6,oui,oui
+torse_epaulette,coque,PETG,2,62,63,31,12.5,0,20,2,oui,oui
+torse_fil_aileron,lumiere,PETG translucide,2,47,46,36,2.2,0,3,0,oui,oui
+torse_fil_dos,lumiere,PETG translucide,2,93,94,7,11.2,0,20,0,oui,oui
+torse_fil_dos_2,lumiere,PETG translucide,2,51,51,7,2.9,0,4,0,oui,oui
+torse_fil_sternum,lumiere,PETG translucide,1,76,76,41,5.9,0,2,0,oui,oui
+torse_fil_torse,lumiere,PETG translucide,2,60,61,6,3.6,0,5,0,oui,oui
+torse_flanc,carter,PETG,2,143,149,14,60.8,28,72,5,oui,oui
+torse_lombaire,carter,PETG,1,97,101,61,277.4,10,54,2,oui,oui
+torse_omoplate,carter,PETG,2,142,144,198,80.5,7,4,4,oui,oui
+torse_plastron,coque,PETG,1,165,169,227,168.5,6,3,4,oui,oui
+torse_sternum,carter,PETG,1,102,105,109,72.6,15,0,4,oui,oui
+torse_taille,habillage noir,PETG,1,100,100,89,392.4,44,47,4,oui,oui
+torse_taille_2,habillage noir,PETG,1,36,36,87,90.4,2,10,1,oui,oui
+torse_taille_ar,carter,PETG,2,54,55,45,14.7,2,0,5,oui,oui
+torse_taille_av,carter,PETG,2,32,33,52,11.5,2,2,4,oui,oui
+torse_tambour_ep,habillage noir,PETG,2,128,128,47,309.1,68,25,2,oui,oui
+torse_tambour_ep_m,bague,PETG argent,2,133,133,8,10.8,0,10,0,oui,oui
+torse_trapeze,carter,PETG,2,83,83,134,212.9,18,5,4,oui,oui
+torse_vt0,habillage noir,PETG,2,19,19,57,14.2,1,2,3,oui,oui
+torse_vt1,habillage noir,PETG,2,44,44,57,20.8,5,3,2,oui,oui
+torse_vt2,habillage noir,PETG,2,58,56,56,20.0,7,2,3,oui,oui
+torse_vt3,habillage noir,PETG,2,24,24,48,12.1,2,2,2,oui,oui
+torse_vtm0,bague,PETG argent,2,13,13,29,2.1,0,1,0,oui,oui
+torse_vtm1,bague,PETG argent,2,16,16,29,3.5,0,1,0,oui,oui
+torse_vtm2,bague,PETG argent,2,16,16,29,3.6,0,1,0,oui,oui
+torse_vtm3,bague,PETG argent,2,12,11,22,1.6,0,1,0,oui,oui

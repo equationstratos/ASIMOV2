@@ -28,18 +28,20 @@ def resous(mesh,h,fixe,charges,nom,verb=True):
             if len(p)>2: A^=contains_xy(sg.Polygon(p).buffer(0),X,Y)
         S[:,:,k]=A
     lab,nl=__import__('scipy.ndimage',fromlist=['label']).label(S); 
+    if nl>1 and verb:
+        for w_ in range(1,min(nl,4)+1): i_=np.argwhere(lab==w_); print('   bloc',len(i_),[ (round(gr[a][i_[:,a].min()]),round(gr[a][i_[:,a].max()])) for a in range(3)])
     if nl>1: c=np.bincount(lab.ravel())[1:]; S=lab==1+c.argmax(); 
     if verb and nl>1: print('   morceaux',sorted(c)[::-1][:4])
     I=np.argwhere(S); nid=-np.ones(n+1,int); off=np.array([[x,y,z] for z in(0,1) for y in(0,1) for x in(0,1)]); nd=(I[:,None]+off[None]); f=nd.reshape(-1,3); nid[f[:,0],f[:,1],f[:,2]]=0; u=np.argwhere(nid==0); nid[u[:,0],u[:,1],u[:,2]]=np.arange(len(u)); con=nid[nd[...,0],nd[...,1],nd[...,2]]; xyz=lo+h*u
     K,B0,C,B=ke(h); dof=(con[:,:,None]*3+np.arange(3)).reshape(len(con),24); i=np.repeat(dof,24,1).ravel(); j=np.tile(dof,(1,24)).ravel(); G=sp.csr_matrix((np.tile(K.ravel(),len(con)),(i,j)),shape=(3*len(u),)*2)
     fx=fixe(xyz); libre=np.ones(3*len(u),bool); libre[np.repeat(fx,3)]=False; out={}
-    A=G[libre][:,libre]; D=sp.diags(1/A.diagonal())
+    A=G[libre][:,libre]; import pyamg; X_=xyz-xyz.mean(0); B_=np.zeros((3*len(u),6)); [B_.__setitem__((slice(k_,None,3),k_),1) for k_ in range(3)]; B_[1::3,3]=-X_[:,2];B_[2::3,3]=X_[:,1];B_[0::3,4]=X_[:,2];B_[2::3,4]=-X_[:,0];B_[0::3,5]=-X_[:,1];B_[1::3,5]=X_[:,0]; D=pyamg.smoothed_aggregation_solver(A.tobsr((3,3)),B=B_[libre],strength=('symmetric',{'theta':0.})).aspreconditioner()
     for cas,l in charges.items():
         F=np.zeros((len(u),3))
         for ma,f0,m0,p in l:
             w=np.nonzero(ma(xyz))[0]; r=xyz[w]-xyz[w].mean(0); f0=np.array(f0,float); m0=np.array(m0,float)+np.cross(np.array(p,float)-xyz[w].mean(0),f0)
             F[w]+=f0/len(w); J=(np.einsum('ij,ij->i',r,r)[:,None,None]*np.eye(3)-np.einsum('ij,ik->ijk',r,r)).sum(0); F[w]+=np.cross(np.linalg.solve(J,m0),r)
-        x,inf=sl.cg(A,F.ravel()[libre],M=D,rtol=1e-6,maxiter=15000); U=np.zeros(3*len(u)); U[libre]=x
+        x,inf=sl.cg(A,F.ravel()[libre],M=D,rtol=1e-6,maxiter=3000); U=np.zeros(3*len(u)); U[libre]=x
         vm=0
         for co in ((a,b,c) for a in(-1,1) for b in(-1,1) for c in(-1,1)):
             s=(C@B(np.array(co,float))@U[dof].T).T; vm=np.maximum(vm,np.sqrt(.5*((s[:,0]-s[:,1])**2+(s[:,1]-s[:,2])**2+(s[:,2]-s[:,0])**2)+3*(s[:,3:]**2).sum(1))); ce=lo+h*(I+.5)
