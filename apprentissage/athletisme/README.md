@@ -19,6 +19,14 @@ Suite de l'apprentissage décrit dans [`../README.md`](../README.md) : mêmes ro
 | Marches de 10 cm | 96 sur 96 |
 | Planches de 5 cm | 96 sur 96 |
 
+| Marche avec obstacles (génération 3300), à 1 m/s | Robots debout |
+|---|---|
+| Haies de 15 et 20 cm | 94 et 54 sur 96 |
+| Marches de 10 cm | 77 sur 96 |
+| Planches de 5 cm | 94 sur 96 |
+
+En marchant, il ne tient de longs parcours (200 s) que jusqu'à 15 cm aux haies, 6 cm aux marches et 4 cm aux planches, entre 0,8 et 1,2 m/s. La page limite les réglages à ces valeurs. Sur le plat, la page garde la marche de la génération 1000.
+
 Pièces réelles contrôlées sur 40 à 80 poses : pas de croisement de jambes. Il reste des frottements de 0,1 cm³ au plus, à la cheville et au genou, quand l'articulation arrive en butée.
 
 ## Limites

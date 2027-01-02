@@ -39,3 +39,32 @@ Génération 5400 aucun 0 v 3.6 : 713.4 m en 200.0 s, tours 1 écart max 0.28 to
 Génération 5400 aucun 0 v 4.2 : 822.0 m en 200.0 s, tours 1 écart max 0.37 tombé 0 vol 0.42 calcul 5.2 s
 Génération 5400 aucun 0 v 4.2 : 821.9 m en 200.0 s, tours 2 écart max 0.39 tombé 0 vol 0.37 calcul 6.3 s
 Génération 5400 aucun 0 v 4.2 : 822.5 m en 200.0 s, tours 1 écart max 0.28 tombé 0 vol 0.42 calcul 5.4 s
+--- marche-obstacles-gen3300
+ v1.0 ty0 h0.15 k0.000: 0.97 m/s debout 94/96 vol 0% choc 3.41 heurts 0.9% écart 0.11 cad +0.15 | hanche:32/130 roulis_h:36/160 rot_h:10/53 genou:25/152 cheville:42/114
+ v1.0 ty0 h0.2 k0.000: 0.94 m/s debout 54/96 vol 1% choc 3.23 heurts 1.3% écart 0.10 cad +0.12 | hanche:32/153 roulis_h:36/173 rot_h:12/67 genou:29/165 cheville:43/116
+ v1.0 ty1 h0.1 k0.000: 0.99 m/s debout 77/96 vol 0% choc 3.43 heurts 1.0% écart 0.13 cad +0.13 | hanche:32/128 roulis_h:37/163 rot_h:11/67 genou:26/143 cheville:42/113
+ v1.4 ty0 h0.15 k0.000: 1.37 m/s debout 82/96 vol 0% choc 3.26 heurts 1.1% écart 0.16 cad +0.09 | hanche:38/153 roulis_h:37/164 rot_h:12/62 genou:29/145 cheville:42/117
+ v1.5 ty-1 h0.0 k0.027: 1.48 m/s debout 95/96 vol 0% choc 2.34 heurts 0.0% écart 0.13 cad +0.03 | hanche:36/105 roulis_h:35/105 rot_h:10/40 genou:26/98 cheville:41/114
+ v0.4 ty-1 h0.0 k0.000: 0.42 m/s debout 96/96 vol 0% choc 1.47 heurts 0.0% écart 0.11 cad +0.33 | hanche:22/67 roulis_h:37/96 rot_h:8/27 genou:17/79 cheville:29/89
+ v1.0 ty2 h0.05 k0.000: 0.92 m/s debout 94/96 vol 0% choc 3.32 heurts 2.2% écart 0.14 cad +0.09 | hanche:28/99 roulis_h:39/111 rot_h:9/34 genou:28/116 cheville:36/110
+contacts de pièces sur 60 poses : 0
+--- page, marche avec obstacles, 200 s
+Génération 3300 haies .10 v 1 : 198.0 m en 200.0 s, tours 0 écart max 0.81 tombé 0 vol 0.00 calcul 7.0 s
+Génération 3300 haies .15 v 1 : 196.9 m en 200.0 s, tours 0 écart max 0.24 tombé 0 vol 0.00 calcul 6.8 s
+Génération 3300 haies .20 v 1 : 26.6 m en 28.9 s, tours 0 écart max 0.20 tombé 28.859999999999474 vol 0.12 calcul 1.2 s
+Génération 3300 marches .06 v 1 : 198.9 m en 200.0 s, tours 0 écart max 0.21 tombé 0 vol 0.00 calcul 6.5 s
+Génération 3300 marches .08 v 1 : 69.2 m en 69.6 s, tours 0 écart max 0.47 tombé 69.5800000000033 vol 0.06 calcul 2.4 s
+Génération 3300 marches .10 v 1 : 17.0 m en 19.4 s, tours 0 écart max 0.22 tombé 19.399999999999675 vol 0.00 calcul 0.7 s
+Génération 3300 planches .04 v 1 : 196.5 m en 200.0 s, tours 0 écart max 0.18 tombé 0 vol 0.00 calcul 10.3 s
+Génération 3300 planches .06 v 1 : 189.0 m en 200.0 s, tours 0 écart max 0.29 tombé 0 vol 0.00 calcul 9.8 s
+Génération 3300 aucun 0 v 1.5 : 295.6 m en 200.0 s, tours 0 écart max 0.20 tombé 0 vol 0.01 calcul 5.6 s
+Génération 3300 aucun 0 v .3 : 67.1 m en 200.0 s, tours 0 écart max 0.05 tombé 0 vol 0.00 calcul 5.4 s
+Génération 3300 aucun 0 v 1.2 : 239.3 m en 200.0 s, tours 0 écart max 0.16 tombé 0 vol 0.00 calcul 5.2 s
+Génération 3300 haies .15 v 1.4 : 34.5 m en 25.7 s, tours 0 écart max 0.37 tombé 25.73999999999954 vol 0.08 calcul 0.9 s
+Génération 3300 haies .15 v .8 : 154.4 m en 200.0 s, tours 0 écart max 0.54 tombé 0 vol 0.00 calcul 6.1 s
+Génération 3300 marches .06 v .8 : 158.9 m en 200.0 s, tours 0 écart max 0.16 tombé 0 vol 0.00 calcul 6.0 s
+Génération 3300 planches .06 v .8 : 9.4 m en 14.6 s, tours 0 écart max 0.17 tombé 14.599999999999778 vol 0.00 calcul 0.8 s
+Génération 3300 haies .15 v 1.2 : 237.8 m en 200.0 s, tours 0 écart max 0.18 tombé 0 vol 0.00 calcul 6.2 s
+Génération 3300 planches .04 v .8 : 156.5 m en 200.0 s, tours 0 écart max 0.19 tombé 0 vol 0.00 calcul 9.4 s
+Génération 3300 planches .04 v 1.2 : 233.6 m en 200.0 s, tours 0 écart max 0.17 tombé 0 vol 0.00 calcul 9.4 s
+Génération 3300 planches .03 v 1 : 198.4 m en 200.0 s, tours 0 écart max 0.16 tombé 0 vol 0.00 calcul 9.4 s

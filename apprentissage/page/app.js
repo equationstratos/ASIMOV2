@@ -38,11 +38,12 @@ const PC=corps.pieces.map(p=>{const q=new Int16Array(bin.slice(p.o,p.o+18*p.n).b
   const g=new T.BufferGeometry;g.setAttribute("position",new T.BufferAttribute(ps,3));g.setAttribute("color",new T.BufferAttribute(cl,3));const m=new T.InstancedMesh(g,mat,NM);m.castShadow=true;m.frustumCulled=false;m.count=0;sc.add(m);return{m,i:noms.indexOf(p.b)}});
 // scénarios
 const S=gens.scenes;let sce,R=[],tps=0,lent=false,pause=false,suivi=0,essai=1,vue=0,et=[],ob="aucun",capv=0;const HO={haies:[.1,.25,.2],marches:[.04,.10,.08],planches:[.02,.06,.04]};
+let hok="";const haut=()=>{const r=(sce?.hauteurs||HO)[ob],k=ob+r;if(r&&k!==hok){$("h").min=r[0];$("h").max=r[1];$("h").value=r[2]}hok=k};
 $("modes").innerHTML="";S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.nom;b.onclick=()=>choisir(i);$("modes").append(b)});
-[...$("obs").children].forEach(b=>b.onclick=()=>{ob=b.dataset.o;const r=HO[ob];if(r){$("h").min=r[0];$("h").max=r[1];$("h").value=r[2]}sce.neuf=1;choisir(S.indexOf(sce))});$("h").oninput=()=>{$("ho").textContent=Math.round($("h").value*100)+" cm"};$("h").onchange=()=>choisir(S.indexOf(sce),true);
-function choisir(i,garde){const v0=sce===S[i]&&!S[i].neuf?+$("v").value:0;sce=S[i];sce.neuf=0;[...$("modes").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));[...$("obs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===ob));
+[...$("obs").children].forEach(b=>b.onclick=()=>{ob=b.dataset.o;sce.neuf=1;choisir(S.indexOf(sce))});$("h").oninput=()=>{$("ho").textContent=Math.round($("h").value*100)+" cm"};$("h").onchange=()=>choisir(S.indexOf(sce),true);
+function choisir(i,garde){const v0=sce===S[i]&&!S[i].neuf?+$("v").value:0;sce=S[i];sce.neuf=0;haut();[...$("modes").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));[...$("obs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===ob));
   R.forEach(r=>r.d.delete());R=[];$("lh").hidden=ob==="aucun";$("h").oninput();pose(ob,+$("h").value);dessine(ob);const li=ob!=="aucun"&&sce.robotsObs||sce.robots,n=li.length,c0=Math.max(1,Math.min(NC+1-n,Math.round(4.5-(n-1)/2)));essai=1;suivi=0;
-  const vm=ob!=="aucun"&&sce.vmaxObs||sce.vmax;$("v").min=sce.vmin;$("v").max=vm;$("v").value=v0||(ob!=="aucun"&&sce.vObs||sce.v);
+  const vm=ob!=="aucun"&&sce.vmaxObs||sce.vmax;$("v").min=ob!=="aucun"&&sce.vminObs||sce.vmin;$("v").max=vm;$("v").value=v0||(ob!=="aucun"&&sce.vObs||sce.v);
   R=li.map((g,k)=>{const r=new Robot(gens.liste[g].c,c0+k);r.nom=sce.chocs?String(k+1):gens.liste[g].nom;return r});vit();$("et").innerHTML="";et=R.map(()=>{const d=document.createElement("div");$("et").append(d);return d});$("note").textContent=ob!=="aucun"&&sce.noteObs||sce.note;if(!garde){vue=0;
   orb.d=sce.d??(n>1?4:3.9);orb.a=sce.a??(n>1?.06:.95);orb.h=n>1?.42:.2;orb.z=1}tps=0;capv=0}
 function vit(){const v=+$("v").value;$("vo").textContent=v.toFixed(2).replace(".",",")+" m/s";R.forEach(r=>r.v=v)}

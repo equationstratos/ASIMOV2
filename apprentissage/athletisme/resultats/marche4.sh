@@ -1,0 +1,1 @@
+python ppo.py marche4 '{"P":{"push":150,"v0":0.3,"v1":1.5,"duty0":0.66,"duty1":0.58,"f0":0.7,"f1":1.0,"obst":0.7,"courb":0.05,"hobs":0.8,"accel":0.3},"W":{"vitesse":3,"saccade":0.03,"couple":0.1,"choc":3,"droit":1.0,"thermique":1.0,"obstacle":6.0},"E":{"duree":4200,"verb":50,"depart":"ck/marche3.pkl","seed":62,"ls":0.3,"montee":0.5,"depuis":{"hobs":0.3}}}' > marche4.log 2>&1
