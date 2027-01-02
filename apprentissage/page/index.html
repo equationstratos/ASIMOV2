@@ -15,9 +15,10 @@ footer{position:fixed;inset:auto 0 0 0;background:#12202ee8;padding:10px 16px ca
 label{display:flex;align-items:center;gap:10px;flex:1;white-space:nowrap}input[type=range]{flex:1;min-width:90px;height:32px;accent-color:#7fd4ff}output{min-width:58px;font-variant-numeric:tabular-nums}
 #note{margin:0;font-size:13px;color:#cfe0ee}#ch{position:fixed;inset:0;display:grid;place-content:center;gap:10px;background:#35506b;text-align:center;padding:24px}#ch progress{width:min(70vw,320px);accent-color:#fff}
 @media(min-width:800px){footer{left:16px;right:auto;bottom:16px;border-radius:12px;width:520px}}
-</style></head><body>
+#oeb{position:fixed;left:12px;top:84px;width:128px;font-size:11px;line-height:1.3;color:#fff;background:rgba(18,24,38,.72);border-radius:10px;padding:7px;pointer-events:none}#oeb[hidden]{display:none}#oeb b,#oeb span{display:block;font-weight:600}#oeb span{min-height:2.6em;font-weight:500}#oeb canvas{position:static;inset:auto;width:100%;height:auto;border-radius:5px;margin:4px 0;display:block}#oeb i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:3px 0;overflow:hidden}#oeb u{display:block;height:100%;background:#7ad3ff}#oeb u.c{background:#ff7a3c}</style></head><body>
 <canvas id="c"></canvas><div id="et"></div>
-<header><div><h1>Asimov2 en direct</h1><p id="ph">Physique calculée maintenant, sur votre appareil</p></div><div id="chrono"></div></header>
+<header><div><h1>Asimov2 en direct</h1><p id="ph">Physique calculée sur votre appareil</p></div><div id="chrono"></div></header>
+<div id="oeb" hidden><b>Caméra de tête</b><canvas id="oe" width="80" height="48"></canvas><span id="oet"></span><i><u id="chb"></u></i><span id="cht2"></span></div>
 <footer id="pied"><div class="r" id="modes"></div>
 <div class="r"><label for="v">Vitesse<input type="range" id="v" min="0" max="1.4" step="0.05"><output id="vo"></output></label><button id="ral" aria-pressed="false">Ralenti</button></div>
 <div class="r"><span class="t">Obstacles</span><div class="seg" id="obs"><button data-o="aucun">Aucun</button><button data-o="haies">Haies</button><button data-o="marches">Marches</button><button data-o="planches">Planches</button></div></div>
