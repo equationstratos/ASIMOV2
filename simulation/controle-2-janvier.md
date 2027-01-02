@@ -3,7 +3,7 @@
 Calculs sur le modèle numérique. Rien n'a été fabriqué.
 
 ## Contacts et jeux
-- Chaque articulation balayée seule sur toute sa plage : aucun contact.
+- Chaque articulation balayée seule sur toute sa plage, entre les pièces qu'elle relie : aucun contact. Les contacts entre membres connus (bras pendant ramené vers le corps, main contre cuisse, jambe contre jambe) restent, comme sur le robot d'origine.
 - Cheville sur ses deux axes à la fois : aucun contact.
 - Poses combinées tirées au hasard : aucun contact pour la tête et les bras ; cuisse contre bassin quand la jambe est rentrée au-delà d'environ 13° (35 poses sur 150, contre 27 avant la nouvelle cuisse).
 - Marche et course enregistrées, rejouées sur les nouvelles formes : aucun contact.

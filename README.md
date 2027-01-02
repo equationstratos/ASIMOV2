@@ -12,11 +12,22 @@ Robot humanoïde de **1,75 m** dérivé du projet open source [Asimov v1](https:
 |---|---|
 | Taille | 1,750 m (mesurée sur le modèle) |
 | Articulations | 25, dans le même ordre d'axes qu'Asimov v1 |
-| Masse | environ 55 kg estimés ; simulation faite à 65 kg par prudence |
+| Masse | environ 57 kg estimés ; simulation faite à 65 kg par prudence |
 | Coloris | gris et cyan, Classic White, Stealth Black, Orange Race, Military Green, Purple Shadow |
 | Batterie prévue | 13S5P 21700, environ 1 170 Wh |
 
 ![Vues](images/asimov2-vues.png)
+
+### Version du 2 janvier 2027
+
+Articulations rondes refaites, cuisse plus épaisse et mollet plus fin de profil, vrais roulements et biellettes de cheville, châssis boulonné, coques vissées.
+
+![Articulations avant et après](images/asimov2-articulations-avant-apres.png)
+![Profil avant et après](images/asimov2-profil-avant-apres.png)
+
+Les projets 3D Builds ont un onglet « Affichage » qui montre ou cache le châssis, les moteurs et les pièces imprimées.
+
+![Affichage par catégorie](images/asimov2-affichage.png)
 
 ### Angles (degrés)
 
@@ -35,9 +46,11 @@ Ces plages reprennent celles des fichiers officiels d'Asimov v1.
 
 ### Collisions
 
-Aucun contact pour chaque articulation seule, sauf trois cas : bras pendant ramené vers le corps, avant-bras fortement tourné quand le bras pend (main contre cuisse), et jambe ramenée vers l'intérieur au-delà d'environ 15° (jambe contre jambe). Le robot d'origine a les mêmes contacts. Détail dans `simulation/collisions-*.txt`.
+Aucun contact pour chaque articulation seule, sauf trois cas : bras pendant ramené vers le corps, avant-bras fortement tourné quand le bras pend (main contre cuisse), et jambe ramenée vers l'intérieur au-delà d'environ 15° (jambe contre jambe). Le robot d'origine a les mêmes contacts. Contrôle de la version actuelle : `simulation/controle-2-janvier.md`.
 
 ### Marche et course apprises (MuJoCo)
+
+Résultats obtenus avec les jambes d'avant le 2 janvier. Les mêmes mouvements rejoués sur les nouvelles formes ne créent aucun contact ; l'apprentissage reste à refaire avec les nouvelles masses.
 
 ![Marche et course](images/asimov2-marche-course-apprises.png)
 
@@ -49,25 +62,26 @@ L'ancienne marche calculée (0,17 m/s, tombe à 150 N de poussée latérale, 46 
 
 ### Solidité (éléments finis, aluminium 6061-T6, limite élastique d'environ 276 MPa)
 
-| Pièce | Ancienne marche, pic (MPa) | Choc, pic (MPa) | Course, pic (MPa) |
-|---|---|---|---|
-| Pivot de hanche | 47 | 123 | 99 |
-| Cuisse | 48 | 95 | 104 |
-| Tibia | 93 | 209 | 155 |
-| Croix de cheville | 101 | 223 | 136 |
-| Pied | 18 | 24 | 49 |
-| Étrier d'épaule | 18 | 51 | non calculé |
+| Pièce | Marche, pic (MPa) | Choc, pic (MPa) |
+|---|---|---|
+| Pivot de hanche | 24 | 97 |
+| Cuisse | 24 | 47 |
+| Tibia | 109 | 263 |
+| Croix de cheville | 3 | 7 |
+| Pied | 26 | 35 |
+| Étrier d'épaule | 25 | 72 |
 
-Sur le pivot, changer la finesse du maillage déplace le résultat d'environ 20 % : prenez ces chiffres comme des ordres de grandeur. La croix de cheville gagnerait à être en acier. Le « choc » correspond à 2,5 fois le poids avec les moteurs à leur couple maximal. La fatigue, les vis et les roulements ne sont pas calculés.
+Ce sont des ordres de grandeur. Le « choc » correspond à 2,5 fois le poids. Le tibia n'a presque pas de marge au choc et dépasse la limite par endroits à la réception des haies : un alliage 7075 ou des épaisseurs plus fortes sont nécessaires pour sauter. La structure du torse et de l'épaule, la fatigue, les vis et les soudures ne sont pas calculées.
 
-### Ce qui n'est pas modélisé
+### Ce qui reste à faire avant de fabriquer
 
-Vis, câblage, jeu des engrenages, échauffement, capteurs, retards de commande, sol réel. Les biellettes de cheville sont dessinées fixes. Les grandes coques restent à découper pour une imprimante courante.
+Perçage des brides de moteur (plan du fabricant à vérifier), câblage, refroidissement, arrêt d'urgence, jeu des engrenages, capteurs. Le berceau du tibia demande l'impression métal ou un usinage soudé. Voir `modeles/impression/LISEZMOI.md`.
 
 ## Contenu
 
 - `modeles/glb/` : le robot complet, un fichier par coloris, lisible dans la plupart des visionneuses 3D.
 - `modeles/stl/` : toutes les pièces en STL, en millimètres, communes aux six coloris.
+- `modeles/impression/` : chaque pièce à imprimer séparément, avec le tableau `pieces.csv` et les notes de montage.
 - `modeles/3d-builds/` : les projets 3D Builds. `commun/` contient ce que partagent les six coloris ; `./assembler.sh gris-cyan SORTIE` recompose un projet complet.
 - `generateur/` : le code Python qui dessine le robot et fait les calculs (voir `generateur/README.md`).
 - `apprentissage/` : marche et course apprises, code, politiques, page en direct.

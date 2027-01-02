@@ -2,19 +2,21 @@
 
 Python 3.13, `pip install -r requirements.txt`. Tous les scripts se lancent **depuis ce dossier**.
 
-| Étape | Commande | Durée |
-|---|---|---|
-| Repartir de l'état final fourni (`etape.pkl`) | `python3 rend.py a b c` | 20 s, recrée `m.pkl` et `o.pkl` |
-| Tout recalculer depuis les formes | `sh go.sh`, puis `retouche.py`, `retouche2.py`, `retouche3.py 1`, `retouche4.py` à `retouche7.py`, `retouche3.py 1`, `retouche8.py`, `retouche9.py` | environ 20 min |
-| Export GLB | `python3 glb.py gris sortie.glb` | |
-| Images | `python3 vue.py o.pkl gris 34,face,profil,dos image` | |
-| Collisions | `python3 col.py` ; `python3 combi.py` | |
-| Marche à 65 kg | `PA='{"BAS": 0.011, "L": 0.111, "SW": 0.027, "KX": 2.62, "KP": 1.85, "KB": 770, "DS": 0.19, "AV": -0.018, "AX": 0.006, "KF": 1.17}' python3 marche.py 65 .19 .58 0 60` | |
-| Solidité | `python3 solide.py` | |
+`etape.pkl` contient les formes finales, `m.pkl` leurs maillages allégés, `segments.json` les masses et inerties estimées.
+
+| Étape | Commande |
+|---|---|
+| Mailler les formes finales | `sh mont.sh etape.pkl`, puis `cp m.pkl m_plein.pkl` et `python3 leger.py` |
+| Export GLB | `python3 glb.py gris sortie.glb` |
+| Images | `python3 img.py gris 500x900x16 34 profil` ; gros plans : `python3 gros.py o.pkl sortie.png` |
+| Pièces à imprimer | `python3 impression.py DOSSIER` |
+| Masses et inerties | `python3 masse.py` |
+| Solidité | `python3 solide.py 2.5` |
+
+Recalcul complet depuis les formes : `chaine.sh`, `tout.sh`, `fabtout.sh etape.pkl`, `chassis2.py`, `fabtout.sh etape_f1.pkl`, `vistout.sh`, `final.sh`, `reunit.py`, `jeuxfin.sh`, `jeux_combi.py`, `rotule.py`, `renfort.py`, `jeux_combi2.py`, `jm.sh` et `fusion_jeux.py`. L'enchaînement a aussi compris des retouches faites à la main et n'a pas été rejoué d'un seul tenant : pour repartir du robot exact, utilisez `etape.pkl`.
 
 Palettes : `gris`, `blanc`, `noir`, `orange`, `vert`, `violet`.
 
 - Formes : `tete`, `torse`, `bassin`, `bras`, `jambe`, `pied` ; axes, moteurs et structure : `interne.py` ; jeux et découpes : `rend.py` et `retouche*.py`.
-- `etape0.pkl` est l'état avant retouches, lu par `retouche9.py`. Après un recalcul complet, copiez `etape.pkl` vers `etape0.pkl` avant la première retouche.
-- `monte.sh` recrée un projet 3D Builds. Il demande l'outil en ligne de commande de 3D Builds, à indiquer dans la variable `CAD3DB`.
+- `complet.sh` recrée un projet 3D Builds. Il demande l'outil en ligne de commande de 3D Builds, à indiquer dans la variable `CAD3DB`.
 - Les fichiers `.pkl` sont des données Python : n'ouvrez que ceux d'une source à laquelle vous faites confiance.
