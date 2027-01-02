@@ -1,6 +1,6 @@
 {
  "masse_totale_kg": 56.88,
- "repere": "x gauche, y avant, z haut, mètres, robot debout, angles nuls",
+ "repere": "x gauche, y arrière (l avant est vers -y), z haut, mètres, robot debout, angles nuls",
  "segments": {
   "tibia_g": {
    "masse_kg": 4.6163,
